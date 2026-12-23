@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><title>Bliss variante de hero</title>
+<meta name="claude:search" content="Prototip pentru site-ul florăriei Bliss, pe mov. Compară două variante de hero, un logo metalic 3D care se rotește la scroll și un buchet cu parallax 3D peste litere uriașe, apoi un carusel de buchete, patru stiluri de card și trei seturi de iconițe. Landing page mockup, flower shop.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#35124f">
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199}
+@font-face{font-family:"Figtree";src:url(fonts/figtree-latin-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light;--noapte:#35124f;--mov:#6b3a96;--liliac:#cdbfe3;--pal:#eee8f6;--alb:#fff;--ink:#24102f;--polen:#c9dc5a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--alb);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(32px,5vw,52px)}p{margin:0;max-width:60ch}img{display:block;max-width:100%}
+button,.btn{font:600 16px/1 Figtree,sans-serif;min-height:48px;border:0;border-radius:99px;padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}button:active,.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--polen);outline-offset:3px}
+.w{padding:clamp(48px,8vw,104px) max(5vw,16px)}.w>*{max-width:1240px;margin-inline:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.pick{position:fixed;z-index:9;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:4px;border-radius:99px;background:var(--alb);box-shadow:0 6px 28px #1b062b55}
+.pick button{background:none;color:var(--ink);min-height:44px;padding:0 18px;white-space:nowrap}.pick button[aria-pressed=true]{background:var(--mov);color:#fff}
+.hero{background:var(--noapte);color:#fff;height:240svh;position:relative}.hero[hidden]{display:none}
+.pin{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;display:grid}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,16px)}
+.top b{font:500 26px "Bodoni Moda",serif}.top .btn{background:#ffffff1f;color:#fff;min-height:44px}
+.txt{position:absolute;z-index:3;left:max(5vw,16px);right:max(5vw,16px);bottom:104px;display:grid;gap:14px;justify-items:start;pointer-events:none}.txt>*{pointer-events:auto}
+.txt h1{font-size:clamp(34px,5vw,52px);max-width:12em}.txt .btn{background:var(--polen);color:var(--ink)}
+#fb{position:absolute;inset:14% 0 auto;margin:auto;width:min(70vw,46svh)}
+#B{background:var(--liliac);color:var(--ink)}#B .top .btn{background:#35124f1a;color:var(--ink)}#B .txt .btn{background:var(--noapte);color:#fff}
+.mov{position:absolute;left:0;right:0;top:7svh;text-align:center;font:800 min(41vw,60svh)/.95 "Bodoni Moda",Didot,serif;letter-spacing:-.045em;color:var(--mov);will-change:transform}
+@media(max-width:600px){.mov{top:13svh}}@media(min-width:900px){#A .txt{bottom:auto;top:50%;translate:0 -50%;right:55%}#A .txt h1{font-size:clamp(44px,5.4vw,76px)}#B .txt h1{max-width:7em}#fb{margin-right:8vw}}
+</style>
+<nav class="pick" aria-label="Alege varianta de hero"><button id="pa" aria-pressed="true">A: logo metalic</button><button id="pb" aria-pressed="false">B: buchet 3D</button></nav>
+
+<header class="hero" id="A"><div class="pin">
+<img id="fb" src="img/bliss-logo-alb.svg" alt="Bliss Flower Boutique"><canvas id="ca" aria-hidden="true"></canvas>
+<div class="top"><b>Bliss</b><a class="btn" href="#buchete">Comandă</a></div>
+<div class="txt"><h1>Florăria mov, acum și online</h1><p>Comanzi aici, plătești la primire.</p><a class="btn" href="#buchete">Vezi buchetele</a></div>
+</div></header>
+
+<header class="hero" id="B" hidden><div class="pin">
+<div class="mov" aria-hidden="true">MOV</div><canvas id="cb" role="img" aria-label="Buchet cu crini roz, trandafiri și crizanteme verzi"></canvas>
+<div class="top"><b>Bliss</b><a class="btn" href="#buchete">Comandă</a></div>
+<div class="txt"><h1>Florăria mov, acum și online</h1><a class="btn" href="#buchete">Vezi buchetele</a></div>
+</div></header>
+
+<style>
+#buchete{padding-inline:0;background:var(--pal)}#buchete .h{padding-inline:max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.nav{display:flex;gap:8px}.nav button{width:48px;padding:0;background:var(--noapte);color:#fff;font-size:20px}
+#car{max-width:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;padding:40px max(12vw,calc(50vw - 190px)) 24px;scrollbar-width:none;perspective:1100px}
+#car figure{flex:0 0 min(76vw,380px);margin:0;scroll-snap-align:center;text-align:center;will-change:transform}
+#car .p{height:min(96vw,430px);display:grid;place-items:center;border-radius:20px;background:var(--liliac);overflow:hidden}#car .p img{width:100%;height:100%;padding:18px;object-fit:contain}#car .full img{padding:0;object-fit:cover}
+figcaption{padding-top:14px;font-weight:600}figcaption span{font-weight:400;display:block}.mic{font-size:14px;padding:0 max(5vw,16px)}
+</style>
+<section class="w" id="buchete"><div class="h"><h2>Buchete</h2><div class="nav"><button id="pr" aria-label="Buchetul anterior">←</button><button id="nx" aria-label="Buchetul următor">→</button></div></div>
+<div id="car" tabindex="0" aria-label="Carusel de buchete"></div><p class="mic">Numele și prețurile sunt exemple.</p></section>
+
+<style>
+#poza .g{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.ba{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--liliac);--x:50%}.ba>*{position:absolute;inset:0;width:100%;height:100%}.ba .n{object-fit:contain;padding:5%}.ba .v{object-fit:cover;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba i{left:var(--x);width:3px;margin-left:-1px;background:#fff}.ba i::after{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:600 20px Figtree}.ba input{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.ba:has(:focus-visible){outline:3px solid var(--mov);outline-offset:3px}
+</style>
+<section class="w" id="poza"><div class="g"><div style="display:grid;gap:16px"><h2>Aceeași poză, pregătită pentru site</h2><p>Trage de linie. În stânga este poza făcută cu telefonul, în dreapta aceeași poză decupată, corectată la lumină și pusă pe fundalul comun.</p></div>
+<div class="ba" id="ba"><img class="n" src="img/corai.webp" alt="Buchet de trandafiri corai decupat, pe fundal liliac"><img class="v" src="img/corai-original.webp" alt="Poza originală din florărie"><i></i><input id="bar" type="range" min="0" max="100" value="50" aria-label="Compară poza originală cu cea prelucrată"></div></div></section>
+
+<style>
+#carduri{background:var(--noapte);color:#fff}.cs{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:40px!important}
+.cs>div{display:grid;grid-template-rows:auto 1fr;gap:14px;align-content:start}.cs h3{margin:0;font:600 19px/1.3 Figtree,sans-serif}.cs small{font-size:14px;color:var(--liliac);display:block;font-weight:400}
+.k{color:var(--ink);width:100%}.k .im{height:270px;background:var(--liliac);overflow:hidden}.k img{width:100%;height:100%;object-fit:contain;padding:10px}.k .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.k1 .im{border-radius:4px}.k1{color:#fff}.k1 .t{padding-top:12px}
+.k2{background:#fff;border-radius:20px;padding:10px}.k2 .im{border-radius:12px;height:240px}.k2 .t{padding:14px 6px 4px;align-items:center}.k2 button{background:var(--mov);color:#fff;width:100%;margin-top:12px}
+.k3{position:relative;border-radius:20px;overflow:hidden}.k3 .im{height:100%;min-height:350px;padding-bottom:64px}.k3 .t{position:absolute;inset:auto 10px 10px;background:#fff;border-radius:12px;padding:14px}
+.k4{border:1px solid var(--liliac);color:#fff}.k4 .im{background:none;border-bottom:1px solid var(--liliac)}.k4 .t{padding:14px}
+</style>
+<section class="w" id="carduri"><h2>Patru stiluri de card</h2><p style="margin-top:14px">Același buchet, patru stiluri. Site-ul folosește unul singur, peste tot.</p><div class="cs" id="cs"></div></section>
+
+<style>
+#icoane ul{list-style:none;padding:0;margin:32px auto 0}#icoane li{display:grid;gap:12px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding:24px 0;border-top:1px solid var(--liliac);align-items:center}#icoane li strong{font-size:19px}
+.ic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;grid-column:span 2}.ic span{display:grid;justify-items:center;gap:8px;font-size:14px}.ic svg{width:34px;height:34px;color:var(--mov)}@media(max-width:600px){.ic{grid-column:auto}.ic svg{width:30px;height:30px}.ic span{font-size:13px}}
+footer{background:var(--mov);color:#fff;padding:48px max(5vw,16px) 120px}footer img{width:120px}
+</style>
+<section class="w" id="icoane"><h2>Trei seturi de iconițe</h2><ul><li><strong>Phosphor Light</strong><div class="ic"><span><svg aria-hidden=true xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,50a85.52,85.52,0,0,0-36.17,8c-14.67-25.9-40-38.79-41.15-39.37a6,6,0,0,0-5.36,0C124.18,19.21,98.84,32.1,84.17,58A85.52,85.52,0,0,0,48,50a6,6,0,0,0-6,6V96a86.1,86.1,0,0,0,80,85.77v40.52L82.68,202.63a6,6,0,0,0-5.36,10.74l48,24a6,6,0,0,0,5.36,0l48-24a6,6,0,1,0-5.36-10.74L134,222.29V181.77A86.1,86.1,0,0,0,214,96V56A6,6,0,0,0,208,50ZM128,30.88c6.46,3.84,23.07,15,33.33,32.94A86.5,86.5,0,0,0,128,104.5,86.5,86.5,0,0,0,94.67,63.82C104.93,45.83,121.54,34.71,128,30.88ZM54,96V62.24A74.11,74.11,0,0,1,122,136v33.76A74.1,74.1,0,0,1,54,96Zm148,0a74.1,74.1,0,0,1-68,73.76V136a74.11,74.11,0,0,1,68-73.76Z"/></svg>Buchete</span><span><svg aria-hidden=true xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M237.9,198.36l-14.25-120a14.06,14.06,0,0,0-14-12.36H174V64a46,46,0,0,0-92,0v2H46.33a14.06,14.06,0,0,0-14,12.36l-14.25,120a14,14,0,0,0,14,15.64H223.92a14,14,0,0,0,14-15.64ZM94,64a34,34,0,0,1,68,0v2H94ZM225.5,201.3a2.07,2.07,0,0,1-1.58.7H32.08a2.07,2.07,0,0,1-1.58-.7,1.92,1.92,0,0,1-.49-1.53l14.26-120A2,2,0,0,1,46.33,78H82v26a6,6,0,0,0,12,0V78h68v26a6,6,0,0,0,12,0V78h35.67a2,2,0,0,1,2.06,1.77l14.26,120A1.92,1.92,0,0,1,225.5,201.3Z"/></svg>Coș</span><span><svg aria-hidden=true xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M253.57,117.78l-14-35a13.93,13.93,0,0,0-13-8.8H190V64a6,6,0,0,0-6-6H32A14,14,0,0,0,18,72V184a14,14,0,0,0,14,14H50.6a30,30,0,0,0,58.8,0h53.2a30,30,0,0,0,58.8,0H240a14,14,0,0,0,14-14V120A6,6,0,0,0,253.57,117.78ZM190,86h36.58a2,2,0,0,1,1.86,1.26L239.14,114H190ZM30,72a2,2,0,0,1,2-2H178v68H30ZM80,210a18,18,0,1,1,18-18A18,18,0,0,1,80,210Zm82.6-24H109.4a30,30,0,0,0-58.8,0H32a2,2,0,0,1-2-2V150H178v15.48A30.1,30.1,0,0,0,162.6,186ZM192,210a18,18,0,1,1,18-18A18,18,0,0,1,192,210Zm50-26a2,2,0,0,1-2,2H221.4A30.05,30.05,0,0,0,192,162c-.67,0-1.34,0-2,.07V126h52Z"/></svg>Livrare</span><span><svg aria-hidden=true xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M26.22,94.41A6,6,0,0,0,26,96v16A38,38,0,0,0,42,143V216a6,6,0,0,0,6,6H208a6,6,0,0,0,6-6V143A38,38,0,0,0,230,112V96a5.91,5.91,0,0,0-.23-1.64L215.43,44.15A14.07,14.07,0,0,0,202,34H54A14.07,14.07,0,0,0,40.57,44.15Zm25.89-47A2,2,0,0,1,54,46H202a2,2,0,0,1,1.92,1.45L216.05,90H40ZM102,102h52v10a26,26,0,0,1-52,0Zm-64,0H90v10a26,26,0,0,1-38.18,23,6,6,0,0,0-1.65-1A26,26,0,0,1,38,112ZM202,210H54V148.66a38,38,0,0,0,42-16.21,37.95,37.95,0,0,0,64,0,38,38,0,0,0,42,16.21Zm3.83-76a6,6,0,0,0-1.65,1A26,26,0,0,1,166,112V102h52v10A26,26,0,0,1,205.83,134Z"/></svg>Ridicare</span><span><svg aria-hidden=true xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></svg>Data</span></div></li><li><strong>Lucide</strong><div class="ic"><span><svg aria-hidden=true stroke-width="1.5"   xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />  <circle cx="12" cy="8" r="2" />  <path d="M12 10v12" />  <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" />  <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></svg>Buchete</span><span><svg aria-hidden=true stroke-width="1.5"   xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 10a4 4 0 0 1-8 0" />  <path d="M3.103 6.034h17.794" />  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>Coș</span><span><svg aria-hidden=true stroke-width="1.5"   xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round">  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />  <path d="M15 18H9" />  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />  <circle cx="17" cy="18" r="2" />  <circle cx="7" cy="18" r="2" /></svg>Livrare</span><span><svg aria-hidden=true stroke-width="1.5"   xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round">  <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg>Ridicare</span><span><svg aria-hidden=true stroke-width="1.5"   xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round">  <path d="M8 2v3" />  <path d="M16 2v3" />  <rect x="3" y="3" width="18" height="18" rx="2" />  <path d="M3 9h18" /></svg>Data</span></div></li><li><strong>Tabler Outline</strong><div class="ic"><span><svg aria-hidden=true stroke-width="1.5"  xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round" >  <path stroke="none" d="M0 0h24v24H0z" fill="none" />  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />  <path d="M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3" /></svg>Buchete</span><span><svg aria-hidden=true stroke-width="1.5"  xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round" >  <path stroke="none" d="M0 0h24v24H0z" fill="none" />  <path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304" />  <path d="M9 11v-5a3 3 0 0 1 6 0v5" /></svg>Coș</span><span><svg aria-hidden=true stroke-width="1.5"  xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round" >  <path stroke="none" d="M0 0h24v24H0z" fill="none" />  <path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />  <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />  <path d="M5 17h-2v-4m-1 -8h11v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />  <path d="M3 9l4 0" /></svg>Livrare</span><span><svg aria-hidden=true stroke-width="1.5"  xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round" >  <path stroke="none" d="M0 0h24v24H0z" fill="none" />  <path d="M3 21l18 0" />  <path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" />  <path d="M5 21l0 -10.15" />  <path d="M19 21l0 -10.15" />  <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></svg>Ridicare</span><span><svg aria-hidden=true stroke-width="1.5"  xmlns="http://www.w3.org/2000/svg"    viewBox="0 0 24 24"  fill="none"  stroke="currentColor"   stroke-linecap="round"  stroke-linejoin="round" >  <path stroke="none" d="M0 0h24v24H0z" fill="none" />  <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" />  <path d="M16 3v4" />  <path d="M8 3v4" />  <path d="M4 11h16" /></svg>Data</span></div></li></ul></section>
+<footer><img src="img/bliss-logo-alb.svg" alt="Bliss Flower Boutique"></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,beh=calm?'auto':'smooth';
+const show=(v,top)=>{for(const x of['A','B']){$(x).hidden=x!==v;$('p'+x.toLowerCase()).setAttribute('aria-pressed',x===v)}if(top)scrollTo(0,0);dispatchEvent(new Event('hero'))};
+const go=v=>{history.replaceState(null,'','#varianta-'+v.toLowerCase());show(v,1)};
+$('pa').onclick=()=>go('A');$('pb').onclick=()=>go('B');const hs=()=>{if(/^#varianta-/.test(location.hash))show(location.hash.endsWith('b')?'B':'A')};addEventListener('hashchange',hs);hs();
+const P=[['crini2','Crini și trandafiri','280 lei'],['corai','Trandafiri corai','240 lei'],['soare','Floarea-soarelui','190 lei'],['trandafiri','Trandafiri albi','260 lei',1]],car=$('car');
+car.innerHTML=P.map(([f,n,p,full])=>`<figure><div class="p${full?' full':''}"><img src="img/${f}.webp" alt="${n}"></div><figcaption>${n}<span>${p}</span></figcaption></figure>`).join('');
+const F=[...car.children];
+const depth=()=>{const r=car.getBoundingClientRect(),c=r.left+r.width/2,w=F[0].offsetWidth;F.forEach((f,i)=>{const d=Math.max(-1.5,Math.min(1.5,(f.offsetLeft+w/2-car.scrollLeft-r.width/2)/w));f.style.transform=calm?'':`rotateY(${-d*32}deg) scale(${1-Math.abs(d)*.14})`;f.style.zIndex=9-Math.round(Math.abs(d)*4)})};
+car.addEventListener('scroll',()=>requestAnimationFrame(depth),{passive:true});addEventListener('resize',depth);car.scrollLeft=F[0].offsetWidth;depth();
+const mv=s=>car.scrollBy({left:s*F[0].offsetWidth,behavior:beh});$('nx').onclick=()=>mv(1);$('pr').onclick=()=>mv(-1);car.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();mv(s)}};
+$('bar').oninput=e=>$('ba').style.setProperty('--x',e.target.value+'%');
+const im='<div class="im"><img src="img/crini2.webp" alt="Buchet cu crini"></div>',t='<div class="t"><span>Crini și trandafiri</span><span>280 lei</span></div>';
+$('cs').innerHTML=[['1. Editorial','caută: borderless product card','k1',im+t],['2. Elevat','caută: elevated product card ui','k2',im+t+'<button type="button">Comandă</button>'],['3. Cu etichetă peste poză','caută: overlay product card','k3',im+t],['4. Contur subțire','caută: outlined card ui','k4',im+t]].map(([n,q,c,h])=>`<div><h3>${n}<small>${q}</small></h3><div class="k ${c}">${h}</div></div>`).join('');
+}</script>
+<script type="module">
+import * as T from 'three';import{SVGLoader}from'three/addons/loaders/SVGLoader.js';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const prog=h=>Math.max(0,Math.min(1,-h.getBoundingClientRect().top/(h.offsetHeight-innerHeight)));
+const vis=h=>!h.hidden&&h.getBoundingClientRect().bottom>0&&!document.hidden;
+let px=0,py=0,sx=0,sy=0;addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1},{passive:true});
+const mk=(c,cam)=>{const r=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));return r};
+const fit=(r,cam)=>{const c=r.domElement,w=c.clientWidth,h=c.clientHeight,k=r.getPixelRatio();if(w&&(c.width!==Math.floor(w*k)||c.height!==Math.floor(h*k))){r.setSize(w,h,false);return true}};
+// A: logo metalic
+const A=async()=>{const r=mk($('ca'));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,4000);
+// studio: benzi de lumina pe fundal mov, ca metalul sa aiba ce reflecta
+const e=new T.Scene();e.add(new T.Mesh(new T.SphereGeometry(50),new T.MeshBasicMaterial({color:0x150820,side:T.BackSide})));
+for(const[x,y,z,w,h,c,i]of[[-22,14,22,10,34,0xffffff,7],[20,4,26,5,40,0xe9dcff,6],[0,30,8,50,6,0xffffff,5],[6,2,34,3,30,0xffffff,3],[-9,-6,34,4,26,0xb58ae8,2],[0,-28,14,50,6,0xa56be0,4],[30,0,-18,14,30,0xc79bff,4],[-30,0,-18,8,36,0xffffff,5]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)}
+s.environment=new T.PMREMGenerator(r).fromScene(e,.02).texture;
+const d=await(await fetch('img/bliss-logo-alb.svg')).text(),g=new T.Group(),mat=new T.MeshStandardMaterial({color:0xe8e4ee,metalness:1,roughness:.16});
+for(const p of new SVGLoader().parse(d).paths)for(const sh of SVGLoader.createShapes(p)){const n=sh.getPoints(2).map(v=>v.y),mic=Math.max(...n)-Math.min(...n)<16;const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:mic?1.5:9,curveSegments:3,bevelEnabled:true,bevelThickness:mic?.4:1.1,bevelSize:mic?.12:.45,bevelSegments:3}),mat);if(mic)m.position.z=4;g.add(m)}
+const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3());g.children.forEach(m=>m.position.sub(c));g.scale.y=-1;mat.side=T.DoubleSide;const o=new T.Group();o.add(g);s.add(o);
+$('fb').remove();
+const draw=t=>{if(fit(r)||!draw.k){const a=cam.aspect=r.domElement.clientWidth/r.domElement.clientHeight||1;const need=a<1?345/.84/a:Math.max(345/.74,345/.5/a);cam.position.z=need/2/Math.tan(Math.PI/12);const W=r.domElement.clientWidth,H=r.domElement.clientHeight;cam.setViewOffset(W,H,a<1?0:-W*.2,a<1?H*.1:H*.02,W,H);cam.updateProjectionMatrix();draw.k=1}
+const p=prog($('A')),q=p*p*(3-2*p);o.rotation.y=calm?-.35:q*Math.PI*2-.35*(1-q)+Math.sin(t/1700)*.1+sx*.18;o.rotation.x=calm?0:sy*.1+Math.sin(t/2300)*.04;r.render(s,cam)};return draw};
+// B: buchet cu harta de adancime
+const B=async()=>{const r=mk($('cb')),L=new T.TextureLoader(),[m,z]=await Promise.all([L.loadAsync('img/crini2.webp'),L.loadAsync('img/adancime.jpg')]);m.anisotropy=8;
+const s=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,2);cam.position.z=1;
+const u={m:{value:m},z:{value:z},o:{value:new T.Vector2()}},q=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({uniforms:u,transparent:true,vertexShader:'varying vec2 v;void main(){v=(uv-.5)*1.08+.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:'varying vec2 v;uniform sampler2D m,z;uniform vec2 o;void main(){vec2 p=v;for(int i=0;i<4;i++){p=v-o*(texture2D(z,clamp(p,0.,1.)).r-.45);}if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)discard;vec4 c=texture2D(m,p);if(c.a<.01)discard;gl_FragColor=c;}'}));
+s.add(q);const word=document.querySelector('.mov');
+return t=>{fit(r);const w=r.domElement.clientWidth,h=r.domElement.clientHeight;if(!w)return;const a=w/h;cam.left=-a;cam.right=a;cam.updateProjectionMatrix();
+const p=prog($('B')),k=Math.min(1.42,a*2*.94)*(1+p*.28);q.scale.set(k*1247/1359,k,1);q.position.set(a>1?a*.2:0,(a>1?-.12:.1)+p*.12,0);q.rotation.z=calm?0:-.05+p*.1;
+if(!calm){u.o.value.set(sx*.035+Math.sin(t/1500)*.018,-sy*.025+(p-.3)*.06);word.style.transform=`translateY(${-p*14}svh) scale(${1+p*.08})`}r.render(s,cam)}};
+const R={};const boot=v=>{const f={A,B}[v];R[v]??=f().then(d=>R[v]=d).catch(e=>{console.error(e);R[v]=()=>{}});};
+const need=()=>boot($('A').hidden?'B':'A');addEventListener('hero',need);need();
+const loop=t=>{sx+=(px-sx)*.06;sy+=(py-sy)*.06;for(const v of['A','B'])if(typeof R[v]==='function'&&vis($(v)))R[v](t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+</script></body></html>
