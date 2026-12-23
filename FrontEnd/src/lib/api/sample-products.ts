@@ -46,4 +46,58 @@ export const sampleProducts: Product[] = [
     photo: { src: "/img/trandafiri.webp", alt: "Buchet de trandafiri albi", isCutout: false },
     isSample: true,
   },
+  // Coroane. Prețul este același peste tot, tocmai ca să se vadă că nu e unul real.
+  {
+    slug: "coroana-grena-si-alb",
+    category: "coroane",
+    name: "Coroană grena și alb",
+    description: "Crizanteme grena și albe, pe un contur de frunze verzi late.",
+    priceInBani: 30000,
+    photo: {
+      src: "/img/coroana-grena-alb.webp",
+      alt: "Coroană cu crizanteme grena și albe",
+      isCutout: true,
+    },
+    isSample: true,
+  },
+  {
+    slug: "coroana-alb-si-verde",
+    category: "coroane",
+    name: "Coroană alb și verde",
+    description: "Crizanteme albe și verzi, cu ace de pin și frunze late.",
+    priceInBani: 30000,
+    photo: {
+      src: "/img/coroana-alb-verde.webp",
+      alt: "Coroană cu crizanteme albe și verzi",
+      isCutout: true,
+    },
+    isSample: true,
+  },
+  {
+    slug: "coroana-galben-si-mov",
+    category: "coroane",
+    name: "Coroană galben și mov",
+    description: "Crizanteme galbene și portocalii, cu minitrandafiri crem și flori mov.",
+    priceInBani: 30000,
+    photo: {
+      src: "/img/coroana-galben-mov.webp",
+      alt: "Coroană cu flori galbene, albe și mov",
+      isCutout: true,
+    },
+    isSample: true,
+  },
+  {
+    slug: "bicicleta-din-flori",
+    category: "coroane",
+    name: "Bicicletă din flori",
+    description:
+      "Aranjament în formă de bicicletă, din crizanteme albe și verzi și gerbera galbene.",
+    priceInBani: 30000,
+    photo: {
+      src: "/img/bicicleta-din-flori.webp",
+      alt: "Aranjament în formă de bicicletă, din flori albe, verzi și galbene",
+      isCutout: true,
+    },
+    isSample: true,
+  },
 ];

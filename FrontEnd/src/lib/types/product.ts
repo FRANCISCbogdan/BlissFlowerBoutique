@@ -4,7 +4,7 @@ export interface ProductPhoto {
   src: string;
   /** Descrierea pozei, în română. */
   alt: string;
-  /** true = buchet decupat, pe fundal transparent; false = poză întreagă. */
+  /** true = produs decupat, pe fundal transparent; false = poză întreagă. */
   isCutout: boolean;
 }
 

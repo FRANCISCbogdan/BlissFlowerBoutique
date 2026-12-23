@@ -1,4 +1,6 @@
+import type { BouquetItem, Wrap } from "@/lib/types/bouquet";
 import type { Product, ProductCategory } from "@/lib/types/product";
+import { sampleBouquetItems, sampleWraps } from "./sample-bouquet";
 import { sampleProducts } from "./sample-products";
 
 /*
@@ -16,4 +18,13 @@ export async function getProduct(
   slug: string,
 ): Promise<Product | undefined> {
   return sampleProducts.find((product) => product.category === category && product.slug === slug);
+}
+
+/** Firele pentru „Buchetul tău”: flori și verdeață, inclusiv cele inactive. */
+export async function getBouquetItems(): Promise<BouquetItem[]> {
+  return sampleBouquetItems;
+}
+
+export async function getWraps(): Promise<Wrap[]> {
+  return sampleWraps;
 }
