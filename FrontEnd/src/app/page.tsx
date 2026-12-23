@@ -1,69 +1,64 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/Button";
+
+// Pagină temporară, doar pentru verificarea fundației vizuale. O înlocuiește hero-ul.
+
+// Clasele sunt scrise întreg: Tailwind nu le găsește dacă sunt compuse din bucăți.
+const colors = [
+  { name: "Noapte", token: "noapte", swatch: "bg-noapte" },
+  { name: "Mov", token: "mov", swatch: "bg-mov" },
+  { name: "Liliac", token: "liliac", swatch: "bg-liliac" },
+  { name: "Pal", token: "pal", swatch: "bg-pal" },
+  { name: "Polen", token: "polen", swatch: "bg-polen" },
+  { name: "Ink", token: "ink", swatch: "bg-ink" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image
-          className="h-5 w-[100px] dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="px-gutter py-section gap-section mx-auto grid max-w-7xl">
+      <header className="grid gap-4">
+        <h1>Florăria mov, acum și online</h1>
+        <p className="max-w-prose">
+          Pagină de verificare pentru culori, fonturi și buton. Nu face parte din site.
+        </p>
+      </header>
+
+      <section className="grid gap-6">
+        <h2>Culori</h2>
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {colors.map(({ name, token, swatch }) => (
+            <li key={token}>
+              <div className={`h-24 rounded-lg ${swatch}`} />
+              <p className="mt-2 font-semibold">{name}</p>
+              <p className="text-sm">bg-{token}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="grid gap-6">
+        <h2>Înțelegere și răbdare în țară</h2>
+        <p className="max-w-prose">
+          Textul obișnuit este scris cu Figtree. Literele „ă â î ș ț” și „Ă Â Î Ș Ț” trebuie să aibă
+          aceeași grosime și aceeași formă ca restul cuvântului: știință, câțiva, înfășurați,
+          mâine-dimineață.
+        </p>
+        <p className="font-display text-title">ă â î ș ț Ă Â Î Ș Ț</p>
+        <p className="font-semibold">Text semibold: ă â î ș ț Ă Â Î Ș Ț</p>
+      </section>
+
+      <section className="grid gap-6">
+        <h2>Buton</h2>
+        <div className="flex flex-wrap gap-4">
+          <Button>Vezi buchetele</Button>
+          <Button disabled>Indisponibil</Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="bg-foreground text-background flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="h-[14px] w-4 dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <ul className="grid max-w-prose gap-2">
+          <li>Hover: treci cu mouse-ul peste primul buton și se închide la culoare.</li>
+          <li>Focus: apasă Tab și apare un contur mov.</li>
+          <li>Apăsat: ține apăsat și butonul se micșorează puțin.</li>
+          <li>Dezactivat: al doilea buton nu reacționează.</li>
+        </ul>
+      </section>
+    </main>
   );
 }

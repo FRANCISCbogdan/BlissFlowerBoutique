@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Tokens: singurul loc unde se definesc valorile vizuale ale site-ului.
+ * Fiecare linie creează și o clasă (bg-mov), și o variabilă CSS (var(--color-mov)).
+ */
+@theme {
+  /* Culori. Prima linie scoate paleta Tailwind: rămân doar culorile Bliss. */
+  --color-*: initial;
+  --color-noapte: #35124f; /* fundal închis */
+  --color-mov: #6b3a96; /* culoarea principală */
+  --color-liliac: #cdbfe3; /* fundal pentru poze */
+  --color-pal: #eee8f6; /* fundal de secțiune */
+  --color-polen: #c9dc5a; /* accent, pe fundal închis */
+  --color-ink: #24102f; /* text */
+  --color-alb: #ffffff;
+
+  /* Spațieri. O unitate = 4px; folosim pași pari: p-2 = 8px, p-4 = 16px, p-6 = 24px. */
+  --spacing: 0.25rem;
+  --spacing-gutter: max(5vw, 1rem); /* marginea laterală a paginii */
+  --spacing-section: clamp(3rem, 8vw, 6.5rem); /* sus și jos la secțiuni */
+
+  /* Raze. Pentru butoane rotunde există deja rounded-full. */
+  --radius-*: initial;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  /* Text. Titlurile cresc odată cu ecranul, între un minim și un maxim. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-title: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  --text-title--line-height: 1.05;
+  --text-display: clamp(2.125rem, 1.25rem + 3.75vw, 4.75rem);
+  --text-display--line-height: 1.05;
+
+  /* Durate */
+  --transition-duration-fast: 150ms; /* feedback la apăsare */
+  --transition-duration-base: 250ms; /* tranziții în interfață */
+  --transition-duration-slow: 600ms; /* apariții în poveste */
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* elemente care intră */
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1); /* elemente care se mută */
 }
 
+/*
+ * Variabilele --font-bodoni-* și --font-figtree-* vin din src/fonts/index.ts.
+ * latin-ext stă primul: vezi explicația de acolo.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bodoni-latin-ext), var(--font-bodoni-latin), serif;
+  --font-sans: var(--font-figtree-latin-ext), var(--font-figtree-latin), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-alb);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+  }
+
+  h2 {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-mov);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* În afara straturilor și cu !important, ca să câștige în fața oricărei clase. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
