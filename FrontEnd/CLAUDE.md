@@ -15,7 +15,7 @@ Prototipul de referință este `docs/prototip/index.html`. Preia ideile și valo
 
 ## Stack
 
-Next.js (App Router), TypeScript strict, Tailwind 4, GSAP + ScrollTrigger, Lenis, Motion, Three.js, React Hook Form + Zod, iconițe Phosphor (weight light).
+Next.js (App Router), TypeScript strict, Tailwind 4, GSAP + ScrollTrigger, Lenis, Motion, Three.js, React Hook Form + Zod, iconițe Lucide (`lucide-react`).
 
 ## Reguli de cod
 
@@ -37,3 +37,9 @@ Next.js (App Router), TypeScript strict, Tailwind 4, GSAP + ScrollTrigger, Lenis
 - După cod: explică ce face fiecare fișier, de ce așa și ce alternativă ai respins.
 - La final rulează `npm run check` și repară ce pică.
 - Nu face commit fără să-ți cer.
+
+## Decizii luate (nu mai întreba)
+
+- Card de produs: un singur stil, overlay (etichetă peste poză), peste tot.
+- Iconițe: doar Lucide, din `lucide-react`.
+- Git: Claude nu apare niciodată ca autor sau coautor la commit, push sau PR.

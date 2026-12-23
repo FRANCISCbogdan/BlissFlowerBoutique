@@ -17,8 +17,23 @@
 
   /* Spațieri. O unitate = 4px; folosim pași pari: p-2 = 8px, p-4 = 16px, p-6 = 24px. */
   --spacing: 0.25rem;
-  --spacing-gutter: max(5vw, 1rem); /* marginea laterală a paginii */
+  /* Marginea laterală a paginii. Pe iPhone culcat ocolește și decupajul camerei. */
+  --spacing-gutter: max(5vw, 1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --spacing-section: clamp(3rem, 8vw, 6.5rem); /* sus și jos la secțiuni */
+
+  /* Hero: cât se derulează cât timp scena stă pe loc și cât de mare e buchetul. */
+  --spacing-hero-track: 200svh;
+  /* A treia valoare: cât loc rămâne între „Bliss” și textul de jos, pe ecrane scunde. */
+  --spacing-bouquet: min(88vw, 50svh, 0.85 * (85svh - 25vw - 9.5rem));
+  --spacing-bouquet-top: calc(9svh + 0.62 * var(--text-wordmark)); /* peste baza literelor */
+  --spacing-bouquet-wide: min(46vw, 82svh);
+
+  --spacing-hero-bottom: max(6svh, env(safe-area-inset-bottom) + 0.25rem);
+
+  /* Magazin. safe-bottom = zona liniei de jos de pe iPhone; 0 pe alte telefoane. */
+  --spacing-safe-bottom: env(safe-area-inset-bottom);
+  --spacing-tab-bar: calc(4rem + env(safe-area-inset-bottom));
+  --spacing-product-photo: 38svh; /* poza pe telefon: lasă loc pentru preț și descriere */
 
   /* Raze. Pentru butoane rotunde există deja rounded-full. */
   --radius-*: initial;
@@ -33,6 +48,9 @@
   --text-title--line-height: 1.05;
   --text-display: clamp(2.125rem, 1.25rem + 3.75vw, 4.75rem);
   --text-display--line-height: 1.05;
+  --text-wordmark: min(41vw, 62svh); /* numele uriaș din hero */
+  --text-wordmark--line-height: 0.95;
+  --text-wordmark--letter-spacing: -0.045em;
 
   /* Durate */
   --transition-duration-fast: 150ms; /* feedback la apăsare */
