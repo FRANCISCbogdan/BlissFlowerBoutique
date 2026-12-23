@@ -1,12 +1,26 @@
 import type { Metadata } from "next";
-import { InProgress } from "@/components/shop/InProgress";
+import { BouquetCatalog } from "@/components/bouquet/BouquetCatalog";
+import { getBouquetItems, getWraps } from "@/lib/api";
 
-export const metadata: Metadata = { title: "Buchetul tău" };
+export const metadata: Metadata = {
+  title: "Buchetul tău",
+  description: "Alegi florile, verdeața și ambalajul și vezi buchetul crescând.",
+};
 
-export default function CustomBouquetPage() {
+export default async function CustomBouquetPage() {
+  const [items, wraps] = await Promise.all([getBouquetItems(), getWraps()]);
+  const hasSamples = [...items, ...wraps].some((option) => option.isSample);
+
   return (
-    <InProgress title="Buchetul tău">
-      Aici vei putea compune propriul buchet. Pagina este în lucru.
-    </InProgress>
+    <>
+      {/* Pe telefon titlul rămâne doar pentru cititoare de ecran: locul e al buchetului. */}
+      <h1 className="px-gutter mx-auto w-full max-w-7xl max-lg:sr-only lg:pb-4">Buchetul tău</h1>
+      <BouquetCatalog items={items} wraps={wraps} />
+      {hasSamples && (
+        <p className="px-gutter mx-auto w-full max-w-7xl pb-6 text-sm">
+          Prețurile, stocurile, verdeața și ambalajele sunt de exemplu.
+        </p>
+      )}
+    </>
   );
 }

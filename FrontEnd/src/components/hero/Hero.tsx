@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/components/ui/Button";
+import { OrderLink } from "@/components/home/OrderLink";
 import { HeroBouquet } from "./HeroBouquet";
 import { HeroScroll } from "./HeroScroll";
 
@@ -20,12 +20,12 @@ export function Hero() {
       <div className="w-bouquet landscape:w-bouquet-wide landscape:right-gutter top-bouquet-top absolute inset-x-0 mx-auto -rotate-3 landscape:top-[40svh] landscape:left-auto">
         <HeroBouquet />
       </div>
-      <div className="bottom-hero-bottom left-gutter absolute z-10">
+      <div className="bottom-hero-bottom inset-x-gutter pointer-events-none absolute z-10">
         <h1>
           <span className="sr-only">Bliss </span>Flower Boutique
         </h1>
         <p className="mt-2 mb-4">Florăria mov, acum și online</p>
-        <ButtonLink href="/flori">Vezi buchetele</ButtonLink>
+        <OrderLink className="pointer-events-auto max-md:portrait:w-full" />
       </div>
     </HeroScroll>
   );

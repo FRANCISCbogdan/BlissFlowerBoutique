@@ -15,6 +15,18 @@
   --color-ink: #24102f; /* text */
   --color-alb: #ffffff;
 
+  /*
+   * Culori după rol, pentru componentele magazinului. Implicit sunt cele deschise;
+   * [data-tone="sober"], mai jos, le schimbă pe cele închise la coroane.
+   */
+  --color-surface: var(--color-alb); /* fundalul paginii și al barei de cumpărare */
+  --color-content: var(--color-ink); /* text */
+  --color-accent: var(--color-mov); /* preț, contur de focus */
+  --color-line: var(--color-liliac); /* linii despărțitoare */
+  --color-photo: var(--color-liliac); /* fundalul din spatele pozelor */
+  --color-skeleton: var(--color-pal); /* forme goale, la încărcare */
+  --color-hover: var(--color-pal); /* link de meniu atins sau curent */
+
   /* Spațieri. O unitate = 4px; folosim pași pari: p-2 = 8px, p-4 = 16px, p-6 = 24px. */
   --spacing: 0.25rem;
   /* Marginea laterală a paginii. Pe iPhone culcat ocolește și decupajul camerei. */
@@ -34,6 +46,14 @@
   --spacing-safe-bottom: env(safe-area-inset-bottom);
   --spacing-tab-bar: calc(4rem + env(safe-area-inset-bottom));
   --spacing-product-photo: 38svh; /* poza pe telefon: lasă loc pentru preț și descriere */
+
+  /*
+   * Buchetul tău. Scena este pătrată. Pe telefon ia ce rămâne din ecran după antet, bara de jos,
+   * sumar, taburi și rândul cu flori (27rem în total), ca toate să se vadă fără scroll.
+   */
+  --spacing-stage: clamp(11rem, 100svh - 27rem - env(safe-area-inset-bottom), 90vw);
+  --spacing-stage-wide: clamp(10rem, 100svh - 13rem, 42vw); /* lângă alegeri, nu deasupra */
+  --spacing-stem-card: 8rem; /* lasă al treilea element tăiat la margine, pe 360px */
 
   /* Raze. Pentru butoane rotunde există deja rounded-full. */
   --radius-*: initial;
@@ -97,8 +117,24 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-mov);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+  }
+}
+
+/* Coroane: aceleași nuanțe de violet, în variante închise. Pozele sunt puțin mai stinse. */
+[data-tone="sober"] {
+  --color-surface: var(--color-ink);
+  --color-content: var(--color-alb);
+  --color-accent: var(--color-liliac);
+  --color-line: var(--color-mov);
+  --color-photo: var(--color-noapte);
+  --color-skeleton: var(--color-noapte);
+  --color-hover: var(--color-noapte);
+
+  /* Doar pozele din conținut, nu și logo-ul din antet. */
+  main img {
+    filter: brightness(0.88);
   }
 }
 

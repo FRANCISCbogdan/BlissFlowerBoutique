@@ -40,7 +40,12 @@ export function HeroScroll({ children }: { children: ReactNode }) {
   );
 
   return (
-    <section ref={track} data-hero-track className="motion-safe:h-hero-track">
+    <section
+      ref={track}
+      data-hero-track
+      data-hides-sticky-order
+      className="motion-safe:h-hero-track"
+    >
       <div className="bg-liliac sticky top-0 h-svh overflow-hidden">{children}</div>
     </section>
   );

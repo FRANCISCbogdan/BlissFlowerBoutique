@@ -1,7 +1,7 @@
 import type { Product } from "@/lib/types/product";
 import { ProductCard } from "./ProductCard";
 
-const gridStyles = "grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4";
+const gridStyles = "grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4";
 const SKELETON_CARDS = 4;
 
 export function ProductGrid({ products }: { products: Product[] }) {
@@ -20,10 +20,10 @@ export function ProductGrid({ products }: { products: Product[] }) {
 export function ProductGridSkeleton() {
   return (
     <div role="status">
-      <span className="sr-only">Se încarcă buchetele</span>
+      <span className="sr-only">Se încarcă produsele</span>
       <div aria-hidden="true" className={gridStyles}>
         {Array.from({ length: SKELETON_CARDS }, (_, index) => (
-          <div key={index} className="bg-pal aspect-4/5 animate-pulse rounded-lg" />
+          <div key={index} className="bg-skeleton aspect-4/5 animate-pulse rounded-lg" />
         ))}
       </div>
     </div>

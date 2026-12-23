@@ -1,6 +1,5 @@
 import type { Viewport } from "next";
-import { ShopHeader } from "@/components/shop/ShopHeader";
-import { ShopTabBar } from "@/components/shop/ShopTabBar";
+import { ShopShell } from "@/components/shop/ShopShell";
 
 export const viewport: Viewport = {
   // Aceeași valoare ca --color-alb: bara de status are culoarea antetului.
@@ -8,11 +7,5 @@ export const viewport: Viewport = {
 };
 
 export default function ShopLayout({ children }: LayoutProps<"/">) {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <ShopHeader />
-      <main className="flex flex-1 flex-col">{children}</main>
-      <ShopTabBar />
-    </div>
-  );
+  return <ShopShell>{children}</ShopShell>;
 }
