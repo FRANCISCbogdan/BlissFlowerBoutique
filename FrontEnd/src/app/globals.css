@@ -20,6 +20,12 @@
   --spacing-gutter: max(5vw, 1rem); /* marginea laterală a paginii */
   --spacing-section: clamp(3rem, 8vw, 6.5rem); /* sus și jos la secțiuni */
 
+  /* Hero: cât se derulează cât timp scena stă pe loc și cât de mare e buchetul. */
+  --spacing-hero-track: 200svh;
+  --spacing-bouquet: min(88vw, 50svh);
+  --spacing-bouquet-top: calc(9svh + 0.62 * var(--text-wordmark)); /* peste baza literelor */
+  --spacing-bouquet-wide: min(46vw, 82svh);
+
   /* Raze. Pentru butoane rotunde există deja rounded-full. */
   --radius-*: initial;
   --radius-sm: 0.25rem;
@@ -33,6 +39,9 @@
   --text-title--line-height: 1.05;
   --text-display: clamp(2.125rem, 1.25rem + 3.75vw, 4.75rem);
   --text-display--line-height: 1.05;
+  --text-wordmark: min(41vw, 62svh); /* numele uriaș din hero */
+  --text-wordmark--line-height: 0.95;
+  --text-wordmark--letter-spacing: -0.045em;
 
   /* Durate */
   --transition-duration-fast: 150ms; /* feedback la apăsare */

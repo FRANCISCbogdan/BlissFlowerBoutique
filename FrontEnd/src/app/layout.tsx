@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Aceeași valoare ca --color-noapte. Un meta tag nu poate citi variabile CSS.
-  themeColor: "#35124f",
+  // Aceeași valoare ca --color-liliac, fundalul din hero. Un meta tag nu poate citi variabile CSS.
+  themeColor: "#cdbfe3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
