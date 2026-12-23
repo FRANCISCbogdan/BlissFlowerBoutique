@@ -30,7 +30,7 @@ export function BouquetStage({ ref, arrangement, wrap, origins }: BouquetStagePr
         ref={ref}
         role="img"
         aria-label={`Buchetul tău, ${formatStems(stems.length)}`}
-        className="size-stage md:size-stage-wide landscape:size-stage-wide relative isolate mx-auto"
+        className="w-stage md:max-w-stage-wide landscape:max-w-stage-wide relative isolate mx-auto aspect-square md:w-full landscape:w-full"
       >
         {wrap && <WrapLayer src={wrap.backImage} growth={growth} isReduced={isReduced} />}
         <AnimatePresence initial={false}>

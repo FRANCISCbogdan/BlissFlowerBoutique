@@ -34,12 +34,12 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
 
   // relative: textele sr-only rămân în rândul care derulează; altfel ar lăți pagina pe telefon.
   return (
-    <div className="relative grid justify-items-center text-center text-xs">
+    <div className="relative grid justify-items-center text-center text-xs lg:text-sm">
       <span
         ref={photoRef}
-        className={`bg-photo grid size-14 place-items-center rounded-full ${item.stock <= 0 ? "opacity-50" : ""}`}
+        className={`bg-photo grid size-14 place-items-center rounded-full lg:size-24 ${item.stock <= 0 ? "opacity-50" : ""}`}
       >
-        <StemImage src={item.images[0]} className="size-12" />
+        <StemImage src={item.images[0]} className="size-12 lg:size-20" />
       </span>
       {/* Celelalte variante se descarcă de acum, ca floarea să nu zboare goală. */}
       {item.images.slice(1).map((src) => (
@@ -47,7 +47,7 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
       ))}
       <h3 className="mt-1 font-semibold">{item.name}</h3>
       <p>{formatPrice(item.priceInBani)} / fir</p>
-      <p id={messageId} role="status" className="text-accent h-4 font-semibold">
+      <p id={messageId} role="status" className="text-accent h-4 font-semibold lg:h-5">
         {message}
       </p>
       <div className="flex items-center">

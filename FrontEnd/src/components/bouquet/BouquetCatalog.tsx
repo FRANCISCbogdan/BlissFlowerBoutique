@@ -19,7 +19,7 @@ export function BouquetCatalog({ items, wraps }: BouquetCatalogProps) {
 
   if (activeItems.length === 0) {
     return (
-      <p className="px-gutter mx-auto w-full max-w-7xl py-6">
+      <p className="px-gutter max-w-shop mx-auto w-full py-6">
         Momentan nu avem flori pentru buchete la alegere. Revino în curând.
       </p>
     );

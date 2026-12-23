@@ -10,7 +10,7 @@ interface RequestSectionProps extends BouquetOrder {
   onSubmit: () => void;
 }
 
-/** Bilețelul, rezumatul și trimiterea. */
+/** Bilețelul, rezumatul și trimiterea. Pe ecran lat stă sub alegeri, lângă buchet. */
 export function RequestSection({ onNoteChange, onSubmit, ...order }: RequestSectionProps) {
   const hasFlower = order.items.some(
     (item) => item.kind === "floare" && countOf(order.counts, item.slug) > 0,
@@ -20,11 +20,11 @@ export function RequestSection({ onNoteChange, onSubmit, ...order }: RequestSect
     <section
       id={REQUEST_SECTION_ID}
       aria-labelledby="finalizare-titlu"
-      className="px-gutter mx-auto grid w-full max-w-7xl scroll-mt-4 gap-6 py-8"
+      className="px-gutter grid min-w-0 scroll-mt-4 gap-6 py-8 md:px-0 landscape:px-0"
     >
       <h2 id="finalizare-titlu">Finalizează buchetul</h2>
       <form
-        className="grid gap-6 md:grid-cols-2 md:gap-8"
+        className="grid gap-6"
         onSubmit={(event) => {
           event.preventDefault();
           onSubmit();

@@ -22,7 +22,7 @@ export function WrapPicker({ wraps, selectedId, onChoose }: WrapPickerProps) {
         {wraps.map((wrap) => (
           <label
             key={wrap.id}
-            className="w-stem-card has-checked:border-accent has-focus-visible:outline-accent relative grid shrink-0 cursor-pointer justify-items-center rounded-lg border-2 border-transparent py-2 text-center text-xs has-focus-visible:outline-3 has-disabled:cursor-not-allowed"
+            className="w-stem-card has-checked:border-accent has-focus-visible:outline-accent relative grid shrink-0 cursor-pointer justify-items-center rounded-lg border-2 border-transparent py-2 text-center text-xs has-focus-visible:outline-3 has-disabled:cursor-not-allowed lg:w-auto lg:text-sm"
           >
             <input
               type="radio"
@@ -34,7 +34,7 @@ export function WrapPicker({ wraps, selectedId, onChoose }: WrapPickerProps) {
               className="sr-only"
             />
             <span
-              className={`bg-photo relative size-20 overflow-hidden rounded-full ${wrap.stock <= 0 ? "opacity-50" : ""}`}
+              className={`bg-photo relative size-20 overflow-hidden rounded-full lg:size-28 ${wrap.stock <= 0 ? "opacity-50" : ""}`}
             >
               <Image src={wrap.backImage} alt="" fill className="p-2" />
               <Image src={wrap.frontImage} alt="" fill className="p-2" />

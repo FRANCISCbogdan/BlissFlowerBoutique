@@ -14,7 +14,7 @@ export default async function FlowersPage() {
   const products = await getProducts("flori");
 
   return (
-    <div className="px-gutter mx-auto grid w-full max-w-7xl gap-6 py-6">
+    <div className="px-gutter max-w-shop mx-auto grid w-full gap-6 py-6">
       <h1>Flori</h1>
       {products.length > 0 ? (
         <ProductGrid products={products} />
