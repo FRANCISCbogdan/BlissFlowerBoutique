@@ -1,0 +1,27 @@
+"use client";
+
+import { useEffect } from "react";
+import { Button } from "@/components/ui/Button";
+
+interface FlowersErrorProps {
+  error: unknown;
+  retry: () => void;
+}
+
+/** Apare dacă /flori sau un produs nu se poate încărca. */
+export default function FlowersError({ error, retry }: FlowersErrorProps) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <div
+      role="alert"
+      className="px-gutter mx-auto grid w-full max-w-7xl justify-items-start gap-4 py-6"
+    >
+      <h1>Nu am putut încărca florile</h1>
+      <p>Verifică conexiunea la internet și încearcă din nou.</p>
+      <Button onClick={() => retry()}>Încearcă din nou</Button>
+    </div>
+  );
+}
