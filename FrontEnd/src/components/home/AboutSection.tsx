@@ -8,7 +8,7 @@ export function AboutSection() {
   const { intro, story, photo, photoNote } = homeContent.about;
 
   return (
-    <HomeSection id="despre-noi" title="Despre noi" className="bg-pal">
+    <HomeSection id="despre-noi" title="Despre noi" className="bg-tint">
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
         <figure className="grid content-start gap-2">
           <PhotoReveal>
@@ -20,7 +20,7 @@ export function AboutSection() {
             />
           </PhotoReveal>
           {photoNote && (
-            <figcaption className="text-sm">
+            <figcaption className="text-content-muted text-sm">
               <ClientText content={photoNote} />
             </figcaption>
           )}

@@ -46,7 +46,8 @@ export function HeroScroll({ children }: { children: ReactNode }) {
       data-hides-sticky-order
       className="motion-safe:h-hero-track"
     >
-      <div className="bg-liliac sticky top-0 h-svh overflow-hidden">{children}</div>
+      {/* Culori de brand, direct: hero-ul este decor și arată la fel în orice ton. */}
+      <div className="bg-liliac text-ink sticky top-0 h-svh overflow-hidden">{children}</div>
     </section>
   );
 }

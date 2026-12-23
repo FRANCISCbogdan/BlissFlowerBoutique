@@ -28,7 +28,7 @@ export function StickyOrder({ children }: { children: ReactNode }) {
   return (
     <div
       inert={!isShown}
-      className={`bg-alb border-liliac px-gutter pb-safe-bottom duration-base ease-out-soft fixed inset-x-0 bottom-0 z-20 border-t transition md:hidden ${isShown ? "" : "invisible translate-y-full"}`}
+      className={`bg-surface border-line px-gutter pb-safe-bottom duration-base ease-out-soft fixed inset-x-0 bottom-0 z-20 border-t transition md:hidden ${isShown ? "" : "invisible translate-y-full"}`}
     >
       <div className="grid py-2">{children}</div>
     </div>

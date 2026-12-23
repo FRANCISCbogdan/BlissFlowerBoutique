@@ -54,7 +54,7 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
         <Button
           ref={minusRef}
           shape="round"
-          tone="pal"
+          tone="soft"
           aria-label={`Scoate un fir: ${item.name}`}
           disabled={count === 0}
           onClick={() => {

@@ -18,8 +18,8 @@ export function Switch({ label, subject, isOn, onChange }: SwitchProps) {
       className="group flex min-h-12 cursor-pointer touch-manipulation items-center gap-2 rounded-md text-sm"
     >
       {label}
-      <span className="border-mov group-aria-checked:bg-mov duration-fast flex h-7 w-12 items-center rounded-full border-2 px-1 transition">
-        <span className="bg-mov group-aria-checked:bg-alb duration-fast size-4 rounded-full transition group-aria-checked:translate-x-5" />
+      <span className="border-action group-aria-checked:bg-action duration-fast flex h-7 w-12 items-center rounded-full border-2 px-1 transition">
+        <span className="bg-action group-aria-checked:bg-on-action duration-fast size-4 rounded-full transition group-aria-checked:translate-x-5" />
       </span>
     </button>
   );

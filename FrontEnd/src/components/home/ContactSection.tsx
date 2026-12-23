@@ -30,7 +30,7 @@ export function ContactSection() {
   const { address, schedule, phone } = homeContent.contact;
 
   return (
-    <HomeSection id="contact" title="Contact" className="bg-liliac">
+    <HomeSection id="contact" title="Contact" className="bg-tint-strong">
       <dl className="grid gap-6 md:grid-cols-3 md:gap-12">
         <ContactItem label="Adresă">
           <ClientText content={address} />

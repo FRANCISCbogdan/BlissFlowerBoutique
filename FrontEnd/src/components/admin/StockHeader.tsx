@@ -11,9 +11,11 @@ export function StockHeader({ onAdd, onReset }: StockHeaderProps) {
     <header className="grid gap-2">
       <div className="flex items-center gap-4">
         <h1>Stoc</h1>
-        <span className="bg-polen text-ink rounded-full px-4 py-1 font-semibold">Demo</span>
+        <span className="bg-highlight text-on-highlight rounded-full px-4 py-1 font-semibold">
+          Demo
+        </span>
       </div>
-      <p className="text-sm">
+      <p className="text-content-muted text-sm">
         Modificările rămân doar în acest browser și se văd în{" "}
         <Link
           href="/buchetul-tau"
@@ -24,7 +26,7 @@ export function StockHeader({ onAdd, onReset }: StockHeaderProps) {
       </p>
       <div className="flex flex-wrap gap-2">
         <Button onClick={onAdd}>Adaugă floare</Button>
-        <Button tone="pal" onClick={onReset}>
+        <Button tone="soft" onClick={onReset}>
           Resetează datele demo
         </Button>
       </div>

@@ -10,9 +10,11 @@ const styles = [
 ].join(" ");
 
 const tones = {
-  mov: "bg-mov text-alb not-disabled:hover:bg-noapte disabled:bg-liliac disabled:text-ink",
-  noapte: "bg-noapte text-alb not-disabled:hover:bg-mov disabled:bg-liliac disabled:text-ink",
-  pal: "bg-pal text-ink not-disabled:hover:bg-liliac disabled:opacity-50",
+  primary:
+    "bg-action text-on-action not-disabled:hover:bg-action-hover disabled:bg-action-disabled disabled:text-on-action-disabled",
+  strong:
+    "bg-action-strong text-on-action-strong not-disabled:hover:bg-action-strong-hover disabled:bg-action-disabled disabled:text-on-action-disabled",
+  soft: "bg-action-soft text-on-action-soft not-disabled:hover:bg-action-soft-hover disabled:opacity-50",
 };
 
 const shapes = {
@@ -22,7 +24,7 @@ const shapes = {
 };
 
 interface StyleProps {
-  /** Culoarea butonului. „noapte” este pentru comandă, pe prima pagină; „pal”, pentru acțiuni secundare. */
+  /** „strong” este pentru comandă, pe prima pagină; „soft”, pentru acțiuni secundare. */
   tone?: keyof typeof tones;
   /** „round” este pentru butoanele cu o singură iconiță; au nevoie de aria-label. */
   shape?: keyof typeof shapes;
@@ -31,7 +33,7 @@ interface StyleProps {
 /** Butonul principal al site-ului. Conturul de focus vine din globals.css. */
 export function Button({
   type = "button",
-  tone = "mov",
+  tone = "primary",
   shape = "pill",
   className = "",
   ...props
@@ -47,7 +49,7 @@ export function Button({
 
 /** Arată ca butonul, dar duce la altă pagină. */
 export function ButtonLink({
-  tone = "mov",
+  tone = "primary",
   shape = "pill",
   className = "",
   ...props

@@ -1,9 +1,10 @@
 import type { Viewport } from "next";
 import { ShopShell } from "@/components/shop/ShopShell";
+import { themeColors } from "@/lib/themeColors";
 
 export const viewport: Viewport = {
-  // Aceeași valoare ca --color-alb: bara de status are culoarea antetului.
-  themeColor: "#ffffff",
+  // Bara de status are culoarea antetului.
+  themeColor: themeColors.page,
 };
 
 export default function ShopLayout({ children }: LayoutProps<"/">) {

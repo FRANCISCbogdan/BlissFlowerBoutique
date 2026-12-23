@@ -33,7 +33,7 @@ export function Dialog({ title, onClose, children }: DialogProps) {
         event.preventDefault();
         onClose();
       }}
-      className="bg-surface text-content backdrop:bg-ink/60 m-auto max-h-[92dvh] w-[min(92vw,32rem)] overflow-y-auto overscroll-contain rounded-lg p-4 md:p-6"
+      className="bg-surface text-content backdrop:bg-overlay/60 m-auto max-h-[92dvh] w-[min(92vw,32rem)] overflow-y-auto overscroll-contain rounded-lg p-4 md:p-6"
     >
       <h2 ref={titleRef} id={titleId} tabIndex={-1} className="mb-4 outline-none">
         {title}

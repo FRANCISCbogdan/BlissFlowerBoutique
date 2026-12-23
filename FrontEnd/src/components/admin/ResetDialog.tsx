@@ -12,7 +12,7 @@ export function ResetDialog({ onClose, onConfirm }: ResetDialogProps) {
       <p>Stocurile revin la valorile de exemplu, iar florile adăugate se șterg.</p>
       <div className="mt-6 flex flex-wrap gap-2">
         <Button onClick={onConfirm}>Resetează</Button>
-        <Button tone="pal" onClick={onClose}>
+        <Button tone="soft" onClick={onClose}>
           Renunță
         </Button>
       </div>

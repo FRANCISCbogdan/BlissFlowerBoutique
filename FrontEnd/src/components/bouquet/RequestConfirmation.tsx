@@ -26,7 +26,7 @@ export function RequestConfirmation({ stage, onEdit, ...order }: RequestConfirma
         <h2 ref={titleRef} tabIndex={-1} className="outline-none">
           Buchetul tău e gata
         </h2>
-        <p className="bg-pal rounded-md p-4">
+        <p className="bg-tint rounded-md p-4">
           Este o versiune de probă: cererea nu ajunge încă la florărie.
         </p>
         <OrderSummary {...order} />

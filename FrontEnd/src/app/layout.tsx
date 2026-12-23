@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/fonts";
+import { themeColors } from "@/lib/themeColors";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,8 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // Aceeași valoare ca --color-liliac, fundalul din hero. Un meta tag nu poate citi variabile CSS.
-  themeColor: "#cdbfe3",
+  themeColor: themeColors.hero,
   // Pagina ajunge până în marginile ecranului pe iPhone; safe-area din globals.css o ferește.
   viewportFit: "cover",
 };

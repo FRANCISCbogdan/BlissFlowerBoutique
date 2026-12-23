@@ -38,7 +38,7 @@ export function StockInput({ name, stock, onChange }: StockInputProps) {
     <div className="flex flex-wrap items-center gap-2">
       <Button
         shape="round"
-        tone="pal"
+        tone="soft"
         aria-label={`Scade stocul: ${name}`}
         disabled={stock <= 0}
         onClick={() => step(-1)}

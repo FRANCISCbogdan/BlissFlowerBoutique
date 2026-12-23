@@ -2,30 +2,67 @@
 
 /*
  * Tokens: singurul loc unde se definesc valorile vizuale ale site-ului.
- * Fiecare linie creează și o clasă (bg-mov), și o variabilă CSS (var(--color-mov)).
+ * Fiecare linie creează și o clasă (bg-action), și o variabilă CSS (var(--color-action)).
  */
 @theme {
-  /* Culori. Prima linie scoate paleta Tailwind: rămân doar culorile Bliss. */
+  /*
+   * Culori de brand. Prima linie scoate paleta Tailwind: rămân doar culorile Bliss.
+   * Componentele NU le folosesc direct; ele folosesc rolurile de mai jos. Excepție: decorul din hero.
+   */
   --color-*: initial;
-  --color-noapte: #35124f; /* fundal închis */
-  --color-mov: #6b3a96; /* culoarea principală */
-  --color-liliac: #cdbfe3; /* fundal pentru poze */
-  --color-pal: #eee8f6; /* fundal de secțiune */
-  --color-polen: #c9dc5a; /* accent, pe fundal închis */
-  --color-ink: #24102f; /* text */
+  --color-noapte: #35124f;
+  --color-mov: #6b3a96;
+  --color-liliac: #cdbfe3;
+  --color-pal: #eee8f6;
+  --color-polen: #c9dc5a;
+  --color-ink: #24102f;
   --color-alb: #ffffff;
 
   /*
-   * Culori după rol, pentru componentele magazinului. Implicit sunt cele deschise;
-   * [data-tone="sober"], mai jos, le schimbă pe cele închise la coroane.
+   * Culori după rol: spun la ce folosește culoarea, nu cum arată. Un ton nou (coroanele, mai jos,
+   * sau un viitor mod întunecat) schimbă doar rolurile, fără să atingă componentele.
+   * Un rol trimite direct la o culoare de brand, nu la alt rol: altfel ar păstra valoarea de aici
+   * și într-un ton nou.
    */
-  --color-surface: var(--color-alb); /* fundalul paginii și al barei de cumpărare */
-  --color-content: var(--color-ink); /* text */
-  --color-accent: var(--color-mov); /* preț, contur de focus */
-  --color-line: var(--color-liliac); /* linii despărțitoare */
-  --color-photo: var(--color-liliac); /* fundalul din spatele pozelor */
+
+  /* Fundaluri */
+  --color-page: var(--color-alb); /* fundalul paginii */
+  --color-surface: var(--color-alb); /* ce stă peste pagină: bare, ferestre, câmpuri */
+  --color-tint: var(--color-pal); /* secțiune sau notă ușor colorată */
+  --color-tint-strong: var(--color-liliac); /* secțiune colorată */
+  --color-photo: var(--color-liliac); /* în spatele pozelor decupate */
   --color-skeleton: var(--color-pal); /* forme goale, la încărcare */
   --color-hover: var(--color-pal); /* link de meniu atins sau curent */
+  --color-overlay: var(--color-ink); /* întunecă pagina din spatele unei ferestre */
+
+  /* Text și linii */
+  --color-content: var(--color-ink); /* text */
+  --color-content-muted: var(--color-ink); /* text secundar; deocamdată la fel ca textul */
+  --color-accent: var(--color-mov); /* preț, link, element ales, contur de focus */
+  --color-accent-hover: var(--color-noapte);
+  --color-line: var(--color-liliac); /* chenare și linii despărțitoare */
+
+  /* Acțiuni: butoane și comutatoare. on-* este textul de pe fundalul cu același nume. */
+  --color-action: var(--color-mov);
+  --color-action-hover: var(--color-noapte);
+  --color-on-action: var(--color-alb);
+  --color-action-strong: var(--color-noapte); /* butonul de comandă */
+  --color-action-strong-hover: var(--color-mov);
+  --color-on-action-strong: var(--color-alb);
+  --color-action-soft: var(--color-pal); /* acțiuni secundare */
+  --color-action-soft-hover: var(--color-liliac);
+  --color-on-action-soft: var(--color-ink);
+  --color-action-disabled: var(--color-liliac);
+  --color-on-action-disabled: var(--color-ink);
+
+  /* Eticheta de peste poza unui produs. Rămâne deschisă și la coroane. */
+  --color-tag: var(--color-alb);
+  --color-on-tag: var(--color-ink);
+  --color-tag-accent: var(--color-mov); /* prețul */
+
+  /* Marcaje care trebuie văzute: „De completat”, „Demo”. */
+  --color-highlight: var(--color-polen);
+  --color-on-highlight: var(--color-ink);
 
   /* Spațieri. O unitate = 4px; folosim pași pari: p-2 = 8px, p-4 = 16px, p-6 = 24px. */
   --spacing: 0.25rem;
@@ -97,8 +134,8 @@
 
 @layer base {
   body {
-    background-color: var(--color-alb);
-    color: var(--color-ink);
+    background-color: var(--color-page);
+    color: var(--color-content);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
@@ -141,9 +178,14 @@
 
 /* Coroane: aceleași nuanțe de violet, în variante închise. Pozele sunt puțin mai stinse. */
 [data-tone="sober"] {
+  --color-page: var(--color-ink);
   --color-surface: var(--color-ink);
+  --color-tint: var(--color-noapte);
+  --color-tint-strong: var(--color-noapte);
   --color-content: var(--color-alb);
+  --color-content-muted: var(--color-alb);
   --color-accent: var(--color-liliac);
+  --color-accent-hover: var(--color-alb);
   --color-line: var(--color-mov);
   --color-photo: var(--color-noapte);
   --color-skeleton: var(--color-noapte);

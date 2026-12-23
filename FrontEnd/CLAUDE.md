@@ -23,6 +23,7 @@ Next.js (App Router), TypeScript strict, Tailwind 4, GSAP + ScrollTrigger, Lenis
 - Fără `any`, fără `@ts-ignore`. Nume de cod în engleză, texte afișate în română cu diacritice.
 - O componentă are o singură responsabilitate. Peste ~150 de linii, propune o împărțire.
 - Culorile, spațierile, razele și duratele vin din tokens (`globals.css`), niciodată scrise direct în componentă.
+- Componentele folosesc doar culori după rol (`bg-surface`, `text-content`, `bg-action`), niciodată culori de brand (`bg-mov`, `text-ink`) sau hex. Excepții: decorul din hero și ilustrațiile SVG. Dacă lipsește un rol, se adaugă în `globals.css`, cu valoare și pentru `[data-tone="sober"]`, dacă diferă.
 - Three.js se încarcă dinamic, doar pe pagina care îl folosește. GSAP se curăță cu `useGSAP`.
 - Orice animație respectă `prefers-reduced-motion` și merge pe telefon, fără hover.
 - Pozele trec prin `next/image`, cu text alternativ în română.

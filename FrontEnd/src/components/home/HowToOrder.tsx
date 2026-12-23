@@ -25,7 +25,7 @@ export function HowToOrder() {
       <ol className="grid gap-8 md:grid-cols-3 md:gap-12">
         {steps.map(({ Icon, title, text }, index) => (
           <li key={title} className="flex gap-4 md:flex-col">
-            <Icon aria-hidden="true" className="text-mov size-10 shrink-0" strokeWidth={1.25} />
+            <Icon aria-hidden="true" className="text-accent size-10 shrink-0" strokeWidth={1.25} />
             <div className="grid gap-1">
               <h3 className="font-semibold">
                 {index + 1}. {title}
