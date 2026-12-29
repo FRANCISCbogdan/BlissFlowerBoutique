@@ -3,13 +3,22 @@ import { ProductCard } from "./ProductCard";
 
 const gridStyles = "grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4";
 const SKELETON_CARDS = 4;
+/** Câte carduri se văd de obicei fără scroll: două rânduri pe telefon, unul pe calculator. */
+const EAGER_PHOTOS = 4;
 
-export function ProductGrid({ products }: { products: Product[] }) {
+interface ProductGridProps {
+  products: Product[];
+  /** Lista stă mai jos în pagină, deci nicio poză nu trebuie încărcată din prima. */
+  isBelowFold?: boolean;
+}
+
+/** Primele poze se încarcă imediat; restul, când te apropii de ele. */
+export function ProductGrid({ products, isBelowFold = false }: ProductGridProps) {
   return (
     <ul className={gridStyles}>
-      {products.map((product) => (
+      {products.map((product, index) => (
         <li key={product.slug}>
-          <ProductCard product={product} />
+          <ProductCard product={product} isEager={!isBelowFold && index < EAGER_PHOTOS} />
         </li>
       ))}
     </ul>

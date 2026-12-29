@@ -15,7 +15,7 @@ export async function FeaturedBouquets() {
   return (
     <HomeSection id="buchete" title="Buchete">
       <PhotoReveal>
-        <ProductGrid products={products} />
+        <ProductGrid products={products} isBelowFold />
       </PhotoReveal>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <Link
