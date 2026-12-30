@@ -1,4 +1,11 @@
-/** Paginile de prezentare: fără antet și fără bară jos, ca să rămână loc pentru hero. */
+import { HomeFooter } from "@/components/home/HomeFooter";
+
+/** Paginile de prezentare: antetul apare abia după hero, deci îl pune pagina, nu cadrul. */
 export default function PresentationLayout({ children }: LayoutProps<"/">) {
-  return <main>{children}</main>;
+  return (
+    <>
+      <main>{children}</main>
+      <HomeFooter />
+    </>
+  );
 }

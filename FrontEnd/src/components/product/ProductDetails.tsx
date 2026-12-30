@@ -7,7 +7,7 @@ import { SampleNote } from "./SampleNote";
 /** Pagina unui produs, aceeași pentru flori și coroane. */
 export function ProductDetails({ product }: { product: Product }) {
   return (
-    <article className="px-gutter mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 md:grid md:flex-none md:grid-cols-2 md:gap-12 md:py-6">
+    <article className="px-gutter max-w-shop mx-auto flex w-full flex-1 flex-col gap-4 md:grid md:flex-none md:grid-cols-2 md:gap-12 md:py-6">
       <div className="bg-photo h-product-photo relative overflow-hidden rounded-lg md:aspect-4/5 md:h-auto">
         <ProductPhoto
           photo={product.photo}
@@ -32,7 +32,7 @@ export function ProductDetailsSkeleton() {
   return (
     <div
       role="status"
-      className="px-gutter mx-auto grid w-full max-w-7xl gap-4 md:grid-cols-2 md:gap-12 md:py-6"
+      className="px-gutter max-w-shop mx-auto grid w-full gap-4 md:grid-cols-2 md:gap-12 md:py-6"
     >
       <span className="sr-only">Se încarcă produsul</span>
       <div className="bg-skeleton h-product-photo animate-pulse rounded-lg md:aspect-4/5 md:h-auto" />

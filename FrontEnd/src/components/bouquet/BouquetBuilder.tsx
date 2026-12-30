@@ -53,9 +53,9 @@ export function BouquetBuilder({ items, wraps }: BouquetBuilderProps) {
       ) : (
         <>
           {/* overflow-x-clip: un fir care zboară de la margine nu lățește pagina pe telefon. */}
-          <div className="md:px-gutter landscape:px-gutter mx-auto grid w-full max-w-7xl overflow-x-clip md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-8 landscape:grid-cols-2 landscape:grid-rows-[auto_1fr] landscape:gap-x-8">
+          <div className="md:px-gutter landscape:px-gutter max-w-shop mx-auto grid w-full overflow-x-clip md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-8 landscape:grid-cols-2 landscape:grid-rows-[auto_auto_1fr] landscape:gap-x-8">
             <BouquetStats total={total} price={price} />
-            <div className="relative z-10 min-w-0 md:sticky md:top-2 md:col-start-1 md:row-span-2 md:row-start-1 md:self-start landscape:sticky landscape:top-2 landscape:col-start-1 landscape:row-span-2 landscape:row-start-1 landscape:self-start">
+            <div className="relative z-10 min-w-0 md:sticky md:top-2 md:col-start-1 md:row-span-3 md:row-start-1 md:self-start landscape:sticky landscape:top-2 landscape:col-start-1 landscape:row-span-3 landscape:row-start-1 landscape:self-start">
               {stage}
             </div>
             <PickerTabs
@@ -69,8 +69,8 @@ export function BouquetBuilder({ items, wraps }: BouquetBuilderProps) {
                 },
               ]}
             />
+            <RequestSection {...order} onNoteChange={setNote} onSubmit={() => setIsSent(true)} />
           </div>
-          <RequestSection {...order} onNoteChange={setNote} onSubmit={() => setIsSent(true)} />
         </>
       )}
     </LazyMotion>

@@ -3,8 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 /**
- * Bara cu butonul de comandă, lipită jos pe telefon. Apare doar când nu se vede niciun
- * element cu data-hides-sticky-order (hero-ul și butonul din Contact).
+ * Bara cu butonul de comandă, lipită pe telefon deasupra barei cu meniul. Apare doar când nu
+ * se vede niciun element cu data-hides-sticky-order (hero-ul, alte butoane mari, footerul).
  * Ascunsă, este inert: nu poate fi atinsă și Tab trece peste ea.
  */
 export function StickyOrder({ children }: { children: ReactNode }) {
@@ -28,7 +28,7 @@ export function StickyOrder({ children }: { children: ReactNode }) {
   return (
     <div
       inert={!isShown}
-      className={`bg-alb border-liliac px-gutter pb-safe-bottom duration-base ease-out-soft fixed inset-x-0 bottom-0 z-20 border-t transition md:hidden ${isShown ? "" : "invisible translate-y-full"}`}
+      className={`bg-surface border-line px-gutter bottom-tab-bar duration-base ease-out-soft fixed inset-x-0 z-10 border-t transition md:hidden ${isShown ? "" : "invisible translate-y-full"}`}
     >
       <div className="grid py-2">{children}</div>
     </div>

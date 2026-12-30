@@ -14,7 +14,7 @@ export default async function WreathsPage() {
   const products = await getProducts("coroane");
 
   return (
-    <div className="px-gutter mx-auto grid w-full max-w-7xl gap-6 py-6">
+    <div className="px-gutter max-w-shop mx-auto grid w-full gap-6 py-6">
       <h1>Coroane</h1>
       <p>Coroane și aranjamente funerare.</p>
       {products.length > 0 ? (

@@ -18,7 +18,7 @@ export function CatalogError({ title, error, retry }: CatalogErrorProps) {
   return (
     <div
       role="alert"
-      className="px-gutter mx-auto grid w-full max-w-7xl justify-items-start gap-4 py-6"
+      className="px-gutter max-w-shop mx-auto grid w-full justify-items-start gap-4 py-6"
     >
       <h1>{title}</h1>
       <p>Verifică conexiunea la internet și încearcă din nou.</p>

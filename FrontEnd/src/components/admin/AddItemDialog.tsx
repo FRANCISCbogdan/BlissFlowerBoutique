@@ -88,10 +88,12 @@ export function AddItemDialog({ photos, takenSlugs, onClose, onAdd }: AddItemDia
           error={errors.image?.message}
           registration={register("image")}
         />
-        <p className="text-sm">Încărcarea pozelor noi vine odată cu backend-ul.</p>
+        <p className="text-content-muted text-sm">
+          Încărcarea pozelor noi vine odată cu backend-ul.
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button type="submit">Salvează</Button>
-          <Button tone="pal" onClick={onClose}>
+          <Button tone="soft" onClick={onClose}>
             Renunță
           </Button>
         </div>

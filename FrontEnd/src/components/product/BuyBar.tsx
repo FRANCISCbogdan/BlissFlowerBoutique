@@ -10,7 +10,7 @@ export function BuyBar() {
       <Button disabled aria-describedby="cart-soon">
         Adaugă în coș
       </Button>
-      <p id="cart-soon" className="text-sm">
+      <p id="cart-soon" className="text-content-muted text-sm">
         Coșul vine în curând
       </p>
     </div>

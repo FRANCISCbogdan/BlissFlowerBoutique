@@ -4,7 +4,6 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { SampleNote } from "@/components/product/SampleNote";
 import { getProducts } from "@/lib/api";
 import { HomeSection } from "./HomeSection";
-import { PhotoReveal } from "./PhotoReveal";
 
 const FEATURED_COUNT = 4;
 
@@ -14,13 +13,12 @@ export async function FeaturedBouquets() {
 
   return (
     <HomeSection id="buchete" title="Buchete">
-      <PhotoReveal>
-        <ProductGrid products={products} />
-      </PhotoReveal>
+      {/* Fără mască: pozele se văd deja când pagina urcă peste hero. */}
+      <ProductGrid products={products} />
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <Link
           href="/flori"
-          className="text-mov hover:text-noapte duration-fast inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4 transition"
+          className="text-accent hover:text-accent-hover duration-fast inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4 transition"
         >
           Vezi toate
           <ArrowRight aria-hidden="true" className="size-5" strokeWidth={1.5} />

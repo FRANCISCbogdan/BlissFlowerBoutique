@@ -15,7 +15,7 @@ const logos: Record<ShopTone, string> = {
 /** Antetul magazinului. Pe telefon rămâne doar logo-ul; linkurile sunt în bara de jos. */
 export function ShopHeader({ tone }: ShopHeaderProps) {
   return (
-    <header className="px-gutter flex items-center justify-between py-2">
+    <header className="px-gutter max-w-shop mx-auto flex w-full items-center justify-between py-2">
       <Link href="/" className="rounded-full">
         <Image
           src={logos[tone]}

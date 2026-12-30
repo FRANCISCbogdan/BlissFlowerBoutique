@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface HomeSectionProps {
   id: string;
   title: string;
-  /** Culoarea fundalului, de exemplu bg-pal. */
+  /** Culoarea fundalului, de exemplu bg-tint. */
   className?: string;
   children: ReactNode;
 }
