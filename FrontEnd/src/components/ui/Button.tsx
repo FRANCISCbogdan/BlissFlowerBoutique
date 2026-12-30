@@ -19,6 +19,7 @@ const tones = {
 
 const shapes = {
   pill: "min-h-12 px-6",
+  large: "min-h-13 px-7",
   // touch-manipulation: apăsările rapide nu măresc pagina.
   round: "size-12 touch-manipulation",
 };
@@ -26,7 +27,7 @@ const shapes = {
 interface StyleProps {
   /** „strong” este pentru comandă, pe prima pagină; „soft”, pentru acțiuni secundare. */
   tone?: keyof typeof tones;
-  /** „round” este pentru butoanele cu o singură iconiță; au nevoie de aria-label. */
+  /** „large” este pentru butonul din hero; „round”, pentru butoanele cu o singură iconiță, care au nevoie de aria-label. */
   shape?: keyof typeof shapes;
 }
 

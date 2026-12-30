@@ -1,22 +1,20 @@
 import { Hero } from "@/components/hero/Hero";
-import { AboutSection } from "@/components/home/AboutSection";
-import { ContactSection } from "@/components/home/ContactSection";
-import { FeaturedBouquets } from "@/components/home/FeaturedBouquets";
-import { HowToOrder } from "@/components/home/HowToOrder";
+import { HomeContent } from "@/components/home/HomeContent";
+import { HomeNav } from "@/components/home/HomeNav";
 import { OrderLink } from "@/components/home/OrderLink";
 import { StickyOrder } from "@/components/home/StickyOrder";
+import { PushBack } from "@/components/push-back/PushBack";
+import { ShopHeader } from "@/components/shop/ShopHeader";
+import { ShopTabBar } from "@/components/shop/ShopTabBar";
 
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <FeaturedBouquets />
-      <AboutSection />
-      <HowToOrder />
-      <ContactSection />
+    <PushBack hero={<Hero />}>
+      <HomeNav header={<ShopHeader tone="light" />} tabBar={<ShopTabBar />} />
+      <HomeContent />
       <StickyOrder>
         <OrderLink />
       </StickyOrder>
-    </>
+    </PushBack>
   );
 }

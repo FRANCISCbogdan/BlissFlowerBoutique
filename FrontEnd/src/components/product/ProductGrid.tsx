@@ -8,17 +8,15 @@ const EAGER_PHOTOS = 4;
 
 interface ProductGridProps {
   products: Product[];
-  /** Lista stă mai jos în pagină, deci nicio poză nu trebuie încărcată din prima. */
-  isBelowFold?: boolean;
 }
 
 /** Primele poze se încarcă imediat; restul, când te apropii de ele. */
-export function ProductGrid({ products, isBelowFold = false }: ProductGridProps) {
+export function ProductGrid({ products }: ProductGridProps) {
   return (
     <ul className={gridStyles}>
       {products.map((product, index) => (
         <li key={product.slug}>
-          <ProductCard product={product} isEager={!isBelowFold && index < EAGER_PHOTOS} />
+          <ProductCard product={product} isEager={index < EAGER_PHOTOS} />
         </li>
       ))}
     </ul>

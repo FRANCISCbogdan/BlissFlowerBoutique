@@ -17,6 +17,9 @@
   --color-polen: #c9dc5a;
   --color-ink: #24102f;
   --color-alb: #ffffff;
+  /* Decorul din spatele hero-ului: ce se vede în jurul lui când se micșorează și ce îl întunecă. */
+  --color-hero-backdrop: #1a0829;
+  --color-hero-shade: #12051f;
 
   /*
    * Culori după rol: spun la ce folosește culoarea, nu cum arată. Un ton nou (coroanele, mai jos,
@@ -34,6 +37,12 @@
   --color-skeleton: var(--color-pal); /* forme goale, la încărcare */
   --color-hover: var(--color-pal); /* link de meniu atins sau curent */
   --color-overlay: var(--color-ink); /* întunecă pagina din spatele unei ferestre */
+
+  /* Benzi pe toată lățimea, pe prima pagină. on-* este textul de pe ele. */
+  --color-band: var(--color-mov);
+  --color-on-band: var(--color-alb);
+  --color-footer: var(--color-noapte);
+  --color-on-footer: var(--color-alb);
 
   /* Text și linii */
   --color-content: var(--color-ink); /* text */
@@ -73,8 +82,21 @@
   /* Lățimea conținutului din magazin: 80rem, iar pe monitoare mari crește cu ecranul. */
   --container-shop: clamp(80rem, 72vw, 100rem);
 
-  /* Hero: cât se derulează cât timp scena stă pe loc și cât de mare e buchetul. */
-  --spacing-hero-track: 200svh;
+  /*
+   * Hero. Pista: primul ecran de scroll rotește logo-ul, al doilea aduce pagina peste hero,
+   * al treilea este hero-ul însuși. Cu mișcare redusă, logo-ul stă pe loc, deci primul lipsește.
+   */
+  --spacing-hero-track: 300svh;
+  --spacing-hero-track-reduced: 200svh;
+  --spacing-hero-button: max(1.5rem, env(safe-area-inset-bottom));
+  /* Logo-ul SVG, cât se încarcă scena: lățimea și centrul lui, ca la logo-ul 3D. */
+  --spacing-hero-logo: 93vw;
+  --spacing-hero-logo-wide: min(81svh, 47.7vw);
+  --inset-hero-logo: calc(38.5svh - 4.85vw);
+  --inset-hero-logo-wide: calc(46.5svh - min(4.2svh, 2.5vw));
+
+  /* Varianta B (/varianta-b, doar în development): pista și mărimea buchetului. */
+  --spacing-bouquet-track: 200svh;
   /* A treia valoare: cât loc rămâne între „Bliss” și textul de jos, pe ecrane scunde. */
   --spacing-bouquet: min(88vw, 50svh, 0.85 * (85svh - 25vw - 9.5rem));
   --spacing-bouquet-top: calc(9svh + 0.62 * var(--text-wordmark)); /* peste baza literelor */
@@ -96,11 +118,19 @@
   --spacing-stage-wide: max(10rem, 100svh - 13rem);
   --spacing-stem-card: 8rem; /* lasă al treilea element tăiat la margine, pe 360px */
 
+  --spacing-half-photo: min(50vw, 85svh); /* poza de la „Despre noi”, pe calculator */
+
   /* Raze. Pentru butoane rotunde există deja rounded-full. */
   --radius-*: initial;
   --radius-sm: 0.25rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
+  --radius-panel: 2rem; /* pagina care urcă peste hero */
+  --radius-hero: 2.25rem; /* hero-ul împins în spate */
+
+  /* Umbre */
+  --shadow-panel: 0 -24px 60px #12051f66;
+  --shadow-on-flowers: 0 0 0 3px #ffffffd9, 0 12px 34px #12051f8c; /* contur alb, ca să se vadă */
 
   /* Text. Titlurile cresc odată cu ecranul, între un minim și un maxim. */
   --text-body: 1.0625rem;
@@ -121,6 +151,11 @@
   /* Easing */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* elemente care intră */
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1); /* elemente care se mută */
+}
+
+/* static: valoarea este citită doar din JavaScript (PhotoReveal), deci Tailwind ar scoate-o. */
+@theme static {
+  --transition-duration-reveal: 400ms; /* masca de pe poze */
 }
 
 /*

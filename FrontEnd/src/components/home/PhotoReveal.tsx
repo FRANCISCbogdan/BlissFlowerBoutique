@@ -14,7 +14,7 @@ function readDuration(token: string) {
 }
 
 /**
- * Dezvăluie pozele din interior de jos în sus, o singură dată, când ajung pe ecran.
+ * Dezvăluie pozele din interior de jos în sus, o singură dată, când intră în ecran.
  * În HTML pozele sunt vizibile; le ascunde abia JavaScript, și doar pe cele de sub ecran.
  */
 export function PhotoReveal({ children }: { children: ReactNode }) {
@@ -31,12 +31,12 @@ export function PhotoReveal({ children }: { children: ReactNode }) {
 
         gsap.set(photos, { clipPath: "inset(100% 0% 0% 0%)" });
         ScrollTrigger.batch(photos, {
-          start: "top 85%",
+          start: "top bottom",
           once: true,
           onEnter: (entered) =>
             gsap.to(entered, {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: readDuration("--transition-duration-slow"),
+              duration: readDuration("--transition-duration-reveal"),
               ease: "power3.out",
               stagger: 0.1,
               clearProps: "clipPath",
