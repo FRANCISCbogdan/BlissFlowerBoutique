@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { bouquetSize, formatStems } from "@/lib/bouquet/rules";
+import { formatStems } from "@/lib/bouquet/rules";
 import { formatPrice } from "@/lib/format";
 import { REQUEST_SECTION_ID } from "./RequestSection";
 
@@ -8,13 +8,13 @@ interface BouquetStatsProps {
   price: number;
 }
 
-/** Câte fire, ce mărime, cât costă. role="status": schimbările sunt și citite cu voce. */
+/** Câte fire sunt și cât costă. role="status": schimbările sunt și citite cu voce. */
 export function BouquetStats({ total, price }: BouquetStatsProps) {
   return (
     <div className="max-md:px-gutter flex h-16 items-center justify-between gap-4 landscape:px-0">
       <div role="status" className="leading-tight">
         <p className="text-sm">
-          {total === 0 ? "Alege prima floare" : `${formatStems(total)} · ${bouquetSize(total)}`}
+          {total === 0 ? "Vaza e goală. Alege prima floare." : formatStems(total)}
         </p>
         <p className="text-accent font-semibold">Estimat {formatPrice(price)}</p>
       </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { homeContent, type ClientContent } from "@/content/home";
-import { ClientText } from "./ClientText";
+import { ClientText } from "@/components/ui/ClientText";
+import type { ClientContent } from "@/content/clientContent";
+import { homeContent } from "@/content/home";
 
 function ContactItem({ label, children }: { label: string; children: ReactNode }) {
   return (

@@ -6,62 +6,69 @@
  */
 @theme {
   /*
-   * Culori de brand. Prima linie scoate paleta Tailwind: rămân doar culorile Bliss.
+   * Paleta. Prima linie scoate paleta Tailwind: rămân doar culorile Bliss.
+   * Trei culori de bază (mov, alb cald, verde) și două ajutătoare (ink, card).
    * Componentele NU le folosesc direct; ele folosesc rolurile de mai jos. Excepție: decorul din hero.
    */
   --color-*: initial;
-  --color-noapte: #35124f;
   --color-mov: #6b3a96;
-  --color-liliac: #cdbfe3;
-  --color-pal: #eee8f6;
-  --color-polen: #c9dc5a;
+  --color-alb: #fbf9f6; /* alb cald */
+  --color-verde: #2f4a2b; /* doar accente mici, niciodată fundal */
   --color-ink: #24102f;
-  --color-alb: #ffffff;
-  /* Decorul din spatele hero-ului: ce se vede în jurul lui când se micșorează și ce îl întunecă. */
+  --color-card: #f0eaf5;
+
+  /*
+   * Doar pentru hero. Butonul lui și ce se vede în jurul lui când se micșorează au culorile
+   * aprobate în prototip, care nu fac parte din paletă. Nu se folosesc în altă parte.
+   */
+  --color-hero-action: #35124f;
+  --color-hero-on-action: #ffffff;
+  --color-hero-focus: #c9dc5a;
   --color-hero-backdrop: #1a0829;
   --color-hero-shade: #12051f;
 
   /*
    * Culori după rol: spun la ce folosește culoarea, nu cum arată. Un ton nou (coroanele, mai jos,
    * sau un viitor mod întunecat) schimbă doar rolurile, fără să atingă componentele.
-   * Un rol trimite direct la o culoare de brand, nu la alt rol: altfel ar păstra valoarea de aici
+   * Un rol trimite direct la o culoare din paletă, nu la alt rol: altfel ar păstra valoarea de aici
    * și într-un ton nou.
    */
 
   /* Fundaluri */
   --color-page: var(--color-alb); /* fundalul paginii */
   --color-surface: var(--color-alb); /* ce stă peste pagină: bare, ferestre, câmpuri */
-  --color-tint: var(--color-pal); /* secțiune sau notă ușor colorată */
-  --color-tint-strong: var(--color-liliac); /* secțiune colorată */
-  --color-photo: var(--color-liliac); /* în spatele pozelor decupate */
-  --color-skeleton: var(--color-pal); /* forme goale, la încărcare */
-  --color-hover: var(--color-pal); /* link de meniu atins sau curent */
+  --color-tint: var(--color-card); /* secțiune sau notă ușor colorată */
+  --color-tint-strong: var(--color-card); /* secțiune colorată; deocamdată la fel ca tint */
+  --color-photo: var(--color-card); /* în spatele pozelor decupate */
+  --color-skeleton: var(--color-card); /* forme goale, la încărcare */
+  --color-hover: var(--color-card); /* link de meniu atins sau curent */
   --color-overlay: var(--color-ink); /* întunecă pagina din spatele unei ferestre */
 
   /* Benzi pe toată lățimea, pe prima pagină. on-* este textul de pe ele. */
   --color-band: var(--color-mov);
   --color-on-band: var(--color-alb);
-  --color-footer: var(--color-noapte);
+  --color-footer: var(--color-ink);
   --color-on-footer: var(--color-alb);
 
   /* Text și linii */
   --color-content: var(--color-ink); /* text */
   --color-content-muted: var(--color-ink); /* text secundar; deocamdată la fel ca textul */
   --color-accent: var(--color-mov); /* preț, link, element ales, contur de focus */
-  --color-accent-hover: var(--color-noapte);
-  --color-line: var(--color-liliac); /* chenare și linii despărțitoare */
+  --color-accent-hover: var(--color-ink);
+  --color-success: var(--color-verde); /* mesaj de reușită; singurul loc cu verde */
+  --color-line: --alpha(var(--color-mov) / 15%); /* chenare și linii despărțitoare */
 
   /* Acțiuni: butoane și comutatoare. on-* este textul de pe fundalul cu același nume. */
   --color-action: var(--color-mov);
-  --color-action-hover: var(--color-noapte);
+  --color-action-hover: var(--color-ink);
   --color-on-action: var(--color-alb);
-  --color-action-strong: var(--color-noapte); /* butonul de comandă */
+  --color-action-strong: var(--color-ink); /* butonul de comandă */
   --color-action-strong-hover: var(--color-mov);
   --color-on-action-strong: var(--color-alb);
-  --color-action-soft: var(--color-pal); /* acțiuni secundare */
-  --color-action-soft-hover: var(--color-liliac);
+  --color-action-soft: var(--color-card); /* acțiuni secundare */
+  --color-action-soft-hover: color-mix(in srgb, var(--color-mov) 15%, var(--color-card));
   --color-on-action-soft: var(--color-ink);
-  --color-action-disabled: var(--color-liliac);
+  --color-action-disabled: color-mix(in srgb, var(--color-mov) 15%, var(--color-alb));
   --color-on-action-disabled: var(--color-ink);
 
   /* Eticheta de peste poza unui produs. Rămâne deschisă și la coroane. */
@@ -70,8 +77,8 @@
   --color-tag-accent: var(--color-mov); /* prețul */
 
   /* Marcaje care trebuie văzute: „De completat”, „Demo”. */
-  --color-highlight: var(--color-polen);
-  --color-on-highlight: var(--color-ink);
+  --color-highlight: var(--color-mov);
+  --color-on-highlight: var(--color-alb);
 
   /* Spațieri. O unitate = 4px; folosim pași pari: p-2 = 8px, p-4 = 16px, p-6 = 24px. */
   --spacing: 0.25rem;
@@ -95,36 +102,29 @@
   --inset-hero-logo: calc(38.5svh - 4.85vw);
   --inset-hero-logo-wide: calc(46.5svh - min(4.2svh, 2.5vw));
 
-  /* Varianta B (/varianta-b, doar în development): pista și mărimea buchetului. */
-  --spacing-bouquet-track: 200svh;
-  /* A treia valoare: cât loc rămâne între „Bliss” și textul de jos, pe ecrane scunde. */
-  --spacing-bouquet: min(88vw, 50svh, 0.85 * (85svh - 25vw - 9.5rem));
-  --spacing-bouquet-top: calc(9svh + 0.62 * var(--text-wordmark)); /* peste baza literelor */
-  --spacing-bouquet-wide: min(46vw, 82svh);
-
-  --spacing-hero-bottom: max(6svh, env(safe-area-inset-bottom) + 0.25rem);
-
   /* Magazin. safe-bottom = zona liniei de jos de pe iPhone; 0 pe alte telefoane. */
   --spacing-safe-bottom: env(safe-area-inset-bottom);
   --spacing-tab-bar: calc(4rem + env(safe-area-inset-bottom));
   --spacing-product-photo: 38svh; /* poza pe telefon: lasă loc pentru preț și descriere */
 
   /*
-   * Buchetul tău. Scena este pătrată. Pe telefon ia ce rămâne din ecran după antet, bara de jos,
-   * sumar, taburi și rândul cu flori (27rem în total), ca toate să se vadă fără scroll.
+   * Buchetul tău. Pe telefon, panoul vazei ia ce rămâne din ecran după antet, bara de jos, sumar,
+   * taburi și rândul cu flori (26.5rem în total), ca + și − să se vadă fără scroll.
    */
-  --spacing-stage: clamp(11rem, 100svh - 27rem - env(safe-area-inset-bottom), 90vw);
-  /* Lângă alegeri: latura maximă. Scena nu trece niciodată de coloana ei, vezi BouquetStage. */
-  --spacing-stage-wide: max(10rem, 100svh - 13rem);
+  --spacing-stage: clamp(11rem, 100svh - 26.5rem - env(safe-area-inset-bottom), 22rem);
+  /* Lângă alegeri: lățimea. Înălțimea este 4/3 din ea și încape în ecran. */
+  --spacing-stage-wide: min(100%, 40rem, 0.75 * max(16rem, 100svh - 13rem));
   --spacing-stem-card: 8rem; /* lasă al treilea element tăiat la margine, pe 360px */
 
-  --spacing-half-photo: min(50vw, 85svh); /* poza de la „Despre noi”, pe calculator */
+  /* Panoul cu vaza, de pe prima pagină: încape pe înălțime cu tot cu antet. */
+  --spacing-vase: min(100%, 40rem, 63svh);
 
   /* Raze. Pentru butoane rotunde există deja rounded-full. */
   --radius-*: initial;
   --radius-sm: 0.25rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
+  --radius-stage: 1.75rem; /* panoul cu vaza, rama de la „Despre noi” */
   --radius-panel: 2rem; /* pagina care urcă peste hero */
   --radius-hero: 2.25rem; /* hero-ul împins în spate */
 
@@ -139,9 +139,6 @@
   --text-title--line-height: 1.05;
   --text-display: clamp(2.125rem, 1.25rem + 3.75vw, 4.75rem);
   --text-display--line-height: 1.05;
-  --text-wordmark: min(41vw, 62svh); /* numele uriaș din hero */
-  --text-wordmark--line-height: 0.95;
-  --text-wordmark--letter-spacing: -0.045em;
 
   /* Durate */
   --transition-duration-fast: 150ms; /* feedback la apăsare */
@@ -151,11 +148,6 @@
   /* Easing */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1); /* elemente care intră */
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1); /* elemente care se mută */
-}
-
-/* static: valoarea este citită doar din JavaScript (PhotoReveal), deci Tailwind ar scoate-o. */
-@theme static {
-  --transition-duration-reveal: 400ms; /* masca de pe poze */
 }
 
 /*
@@ -211,25 +203,33 @@
   );
 }
 
-/* Coroane: aceleași nuanțe de violet, în variante închise. Pozele sunt puțin mai stinse. */
+/*
+ * Pe fundal închis (banda mov, footerul, coroanele), marcajele și conturul de focus se inversează:
+ * altfel ar fi mov pe mov. Se pune data-on-dark pe elementul care are fundalul închis.
+ */
+[data-on-dark],
+[data-tone="sober"] {
+  --color-accent: var(--color-alb);
+  --color-accent-hover: var(--color-card);
+  --color-line: --alpha(var(--color-alb) / 15%);
+  --color-highlight: var(--color-alb);
+  --color-on-highlight: var(--color-ink);
+}
+
+/* Coroane: text alb cald pe ink, carduri mov. Fără verde. */
 [data-tone="sober"] {
   --color-page: var(--color-ink);
   --color-surface: var(--color-ink);
-  --color-tint: var(--color-noapte);
-  --color-tint-strong: var(--color-noapte);
+  --color-tint: var(--color-mov);
+  --color-tint-strong: var(--color-mov);
+  --color-photo: var(--color-mov);
+  --color-skeleton: var(--color-mov);
+  --color-hover: var(--color-mov);
   --color-content: var(--color-alb);
   --color-content-muted: var(--color-alb);
-  --color-accent: var(--color-liliac);
-  --color-accent-hover: var(--color-alb);
-  --color-line: var(--color-mov);
-  --color-photo: var(--color-noapte);
-  --color-skeleton: var(--color-noapte);
-  --color-hover: var(--color-noapte);
-
-  /* Doar pozele din conținut, nu și logo-ul din antet. */
-  main img {
-    filter: brightness(0.88);
-  }
+  --color-success: var(--color-alb);
+  /* Mov puțin deschis: ink, ca în restul site-ului, ar face butonul să dispară în fundal. */
+  --color-action-hover: color-mix(in srgb, var(--color-alb) 15%, var(--color-mov));
 }
 
 /* În afara straturilor și cu !important, ca să câștige în fața oricărei clase. */

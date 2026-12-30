@@ -1,28 +1,37 @@
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { canAdd, countOf, stockMessage } from "@/lib/bouquet/rules";
 import { formatPrice } from "@/lib/format";
-import type { BouquetItem, StemCounts } from "@/lib/types/bouquet";
+import type { BouquetItem } from "@/lib/types/bouquet";
 import { StemImage } from "./StemImage";
 
 interface StemCardProps {
   item: BouquetItem;
-  counts: StemCounts;
-  onAdd: (item: BouquetItem, photo: HTMLElement | null) => void;
-  onRemove: (item: BouquetItem) => void;
+  /** Câte fire de acest fel sunt în buchet. */
+  count: number;
+  isAddable: boolean;
+  /** Limita atinsă sau stocul rămas. */
+  message: string | null;
+  /** Buchetul este ambalat: nu se mai schimbă nimic. */
+  isLocked: boolean;
+  onAdd: (slug: string) => void;
+  onRemove: (slug: string) => void;
 }
 
 /** Un fir din rândul de alegere: poză, nume, preț, stoc, minus și plus. */
-export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
-  const photoRef = useRef<HTMLSpanElement>(null);
+export function StemCard({
+  item,
+  count,
+  isAddable,
+  message,
+  isLocked,
+  onAdd,
+  onRemove,
+}: StemCardProps) {
   const minusRef = useRef<HTMLButtonElement>(null);
   const plusRef = useRef<HTMLButtonElement>(null);
   const pressed = useRef<"minus" | "plus" | null>(null);
 
-  const count = countOf(counts, item.slug);
-  const isAddable = canAdd(counts, item);
-  const message = stockMessage(counts, item);
   const messageId = `stoc-${item.slug}`;
 
   // Butonul apăsat se dezactivează la limită. Mutăm focusul pe celălalt, ca tastatura să nu se piardă.
@@ -36,15 +45,10 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
   return (
     <div className="relative grid justify-items-center text-center text-xs lg:text-sm">
       <span
-        ref={photoRef}
         className={`bg-photo grid size-14 place-items-center rounded-full lg:size-24 ${item.stock <= 0 ? "opacity-50" : ""}`}
       >
         <StemImage src={item.images[0]} className="size-12 lg:size-20" />
       </span>
-      {/* Celelalte variante se descarcă de acum, ca floarea să nu zboare goală. */}
-      {item.images.slice(1).map((src) => (
-        <StemImage key={src} src={src} className="sr-only" isEager />
-      ))}
       <h3 className="mt-1 font-semibold">{item.name}</h3>
       <p>{formatPrice(item.priceInBani)} / fir</p>
       <p id={messageId} role="status" className="text-accent h-4 font-semibold lg:h-5">
@@ -56,10 +60,10 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
           shape="round"
           tone="soft"
           aria-label={`Scoate un fir: ${item.name}`}
-          disabled={count === 0}
+          disabled={isLocked || count === 0}
           onClick={() => {
             pressed.current = "minus";
-            onRemove(item);
+            onRemove(item.slug);
           }}
         >
           <Minus aria-hidden="true" className="size-5" strokeWidth={1.5} />
@@ -71,12 +75,12 @@ export function StemCard({ item, counts, onAdd, onRemove }: StemCardProps) {
         <Button
           ref={plusRef}
           shape="round"
-          disabled={!isAddable}
+          disabled={isLocked || !isAddable}
           aria-label={`Adaugă un fir: ${item.name}`}
           aria-describedby={messageId}
           onClick={() => {
             pressed.current = "plus";
-            onAdd(item, photoRef.current);
+            onAdd(item.slug);
           }}
         >
           <Plus aria-hidden="true" className="size-5" strokeWidth={1.5} />

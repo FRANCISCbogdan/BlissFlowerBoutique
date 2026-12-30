@@ -1,42 +1,42 @@
 import Image from "next/image";
+import { ClientText } from "@/components/ui/ClientText";
 import { homeContent } from "@/content/home";
-import { ClientText } from "./ClientText";
-import { PhotoReveal } from "./PhotoReveal";
+import { BloomingFrame } from "./BloomingFrame";
 
-/**
- * Pe calculator, poza umple jumătatea stângă până la marginea ecranului, deci secțiunea nu
- * folosește HomeSection, care pune margini. Pe telefon, poza vine prima, întreagă.
- */
+/** Bandă mov. Poza stă lipită de marginea de jos, ca florile să crească din ea. */
 export function AboutSection() {
-  const { intro, story, photo, photoNote } = homeContent.about;
+  const { intro, story, photo } = homeContent.about;
 
   return (
     <section
       id="despre-noi"
+      data-on-dark
       aria-labelledby="despre-noi-titlu"
-      className="bg-tint grid md:scroll-mt-20 md:grid-cols-2"
+      className="bg-band text-on-band px-gutter pt-section overflow-hidden md:scroll-mt-20"
     >
-      <div className="md:min-h-half-photo relative">
-        <PhotoReveal>
-          <Image
-            {...photo}
-            alt={photo.alt}
-            sizes="(min-width: 48rem) 50vw, 100vw"
-            className="h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover"
-          />
-        </PhotoReveal>
-      </div>
-      <div className="px-gutter py-section grid max-w-prose gap-4 self-center">
-        <h2 id="despre-noi-titlu">Despre noi</h2>
-        <p>{intro}</p>
-        <p>
-          <ClientText content={story} />
-        </p>
-        {photoNote && (
-          <p className="text-content-muted text-sm">
-            <ClientText content={photoNote} />
+      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.05fr_1fr] md:gap-18">
+        <BloomingFrame>
+          {"src" in photo ? (
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(min-width: 48rem) 30rem, 70vw"
+              className="object-cover"
+            />
+          ) : (
+            <p className="bg-on-band/20 h-full px-6 pt-8 text-center">
+              <ClientText content={photo} />
+            </p>
+          )}
+        </BloomingFrame>
+        <div className="grid max-w-prose content-center justify-items-start gap-4 pb-14">
+          <h2 id="despre-noi-titlu">Despre noi</h2>
+          <p>{intro}</p>
+          <p>
+            <ClientText content={story} />
           </p>
-        )}
+        </div>
       </div>
     </section>
   );

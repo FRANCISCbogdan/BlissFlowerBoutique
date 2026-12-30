@@ -48,7 +48,16 @@ export function AddItemDialog({ photos, takenSlugs, onClose, onAdd }: AddItemDia
 
   function save({ image, ...values }: AddItemValues) {
     const slug = uniqueSlug(values.name, takenSlugs);
-    onAdd({ ...values, id: `demo-${slug}`, slug, images: [image], isActive: true, isSample: true });
+    onAdd({
+      ...values,
+      id: `demo-${slug}`,
+      slug,
+      images: [image],
+      // Tăietura ține de poză, deci vine odată cu ea.
+      vaseImages: photos.find((photo) => photo.src === image)?.vaseImages,
+      isActive: true,
+      isSample: true,
+    });
   }
 
   return (

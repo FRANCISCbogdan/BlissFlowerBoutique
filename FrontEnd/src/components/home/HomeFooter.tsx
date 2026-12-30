@@ -25,7 +25,7 @@ function FooterLinks({
           <li key={href}>
             <Link
               href={href}
-              className="focus-visible:outline-highlight inline-flex min-h-12 items-center underline-offset-4 hover:underline"
+              className="inline-flex min-h-12 items-center underline-offset-4 hover:underline"
             >
               {label}
             </Link>
@@ -40,6 +40,7 @@ function FooterLinks({
 export function HomeFooter() {
   return (
     <footer
+      data-on-dark
       data-hides-sticky-order
       className="bg-footer text-on-footer px-gutter max-md:pb-tab-bar"
     >
