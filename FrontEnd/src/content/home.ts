@@ -1,3 +1,5 @@
+import { todo, type ClientContent, type MissingText } from "./clientContent";
+
 /*
  * Textele primei pagini care depind de florărie. Doar aici se schimbă.
  *
@@ -6,22 +8,12 @@
  *   address: "Strada ..., numărul ..., orașul ..."
  */
 
-export interface MissingText {
-  missing: string;
-}
-
-/** Un text gata scris sau unul care mai trebuie primit de la florărie. */
-export type ClientContent = string | MissingText;
-
-const todo = (missing: string): MissingText => ({ missing });
-
 interface HomeContent {
   about: {
     intro: string;
     story: ClientContent;
-    photo: { src: string; alt: string; width: number; height: number };
-    /** Text sub poză. Se șterge când avem o poză cu florăria. */
-    photoNote?: ClientContent;
+    /** Poza proprietarei. Pusă în public/img, se scrie: { src: "/img/...", alt: "..." }. */
+    photo: { src: string; alt: string } | MissingText;
   };
   contact: {
     address: ClientContent;
@@ -34,13 +26,7 @@ export const homeContent: HomeContent = {
   about: {
     intro: "Bliss Flower Boutique este cunoscută ca „florăria mov”.",
     story: todo("povestea florăriei, în două-trei fraze"),
-    photo: {
-      src: "/img/corai-original.webp",
-      alt: "Buchet de trandafiri corai, fotografiat în florărie",
-      width: 738,
-      height: 760,
-    },
-    photoNote: todo("o poză cu florăria"),
+    photo: todo("o poză cu proprietara, la lucru"),
   },
   contact: {
     address: todo("adresa florăriei"),

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/Button";
-import { MAX_NOTE_LENGTH } from "@/lib/bouquet/config";
-import { countOf } from "@/lib/bouquet/rules";
+import { MAX_NOTE_LENGTH, MIN_FLOWERS } from "@/lib/bouquet/config";
+import { formatFlowers, hasMinimumFlowers } from "@/lib/bouquet/rules";
 import { OrderSummary, type BouquetOrder } from "./OrderSummary";
 
 export const REQUEST_SECTION_ID = "finalizare";
@@ -12,9 +12,7 @@ interface RequestSectionProps extends BouquetOrder {
 
 /** Bilețelul, rezumatul și trimiterea. Pe ecran lat stă sub alegeri, lângă buchet. */
 export function RequestSection({ onNoteChange, onSubmit, ...order }: RequestSectionProps) {
-  const hasFlower = order.items.some(
-    (item) => item.kind === "floare" && countOf(order.counts, item.slug) > 0,
-  );
+  const canSend = hasMinimumFlowers(order.counts, order.items);
 
   return (
     <section
@@ -50,11 +48,13 @@ export function RequestSection({ onNoteChange, onSubmit, ...order }: RequestSect
         <div className="grid content-start gap-4">
           <h3 className="font-semibold">Rezumat</h3>
           <OrderSummary {...order} />
-          <Button type="submit" disabled={!hasFlower} aria-describedby="trimite-nota">
+          <Button type="submit" disabled={!canSend} aria-describedby="trimite-nota">
             Trimite cererea
           </Button>
           <p id="trimite-nota" className="text-content-muted text-sm">
-            {hasFlower ? "Plata se face la primire." : "Alege cel puțin o floare ca să trimiți."}
+            {canSend
+              ? "Plata se face la primire."
+              : `Alege cel puțin ${formatFlowers(MIN_FLOWERS)} ca să trimiți. Verdeața nu se numără.`}
           </p>
         </div>
       </form>

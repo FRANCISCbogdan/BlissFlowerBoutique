@@ -13,8 +13,9 @@ export function Hero() {
       <h1 className="sr-only">Bliss Flower Boutique, florăria mov, acum și online</h1>
       <div className="inset-x-gutter bottom-hero-button absolute z-10 flex justify-center">
         <OrderLink
+          tone="hero"
           shape="large"
-          className="shadow-on-flowers focus-visible:outline-highlight max-sm:w-full"
+          className="shadow-on-flowers focus-visible:outline-hero-focus max-sm:w-full"
         />
       </div>
     </section>

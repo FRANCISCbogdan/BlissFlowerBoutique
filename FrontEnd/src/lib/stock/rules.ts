@@ -1,4 +1,4 @@
-import { LOW_STOCK } from "../bouquet/config";
+import { LOW_STOCK } from "../bouquet/config.ts";
 
 /* Reguli pentru administrarea stocului. Funcții pure, fără React. */
 

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { SampleNote } from "@/components/product/SampleNote";
 import { ButtonLink } from "@/components/ui/Button";
+import { ClientText } from "@/components/ui/ClientText";
+import { wreathsIntro } from "@/content/wreaths";
 import { getProducts } from "@/lib/api";
 
 export const metadata: Metadata = {
@@ -17,6 +19,9 @@ export default async function WreathsPage() {
     <div className="px-gutter max-w-shop mx-auto grid w-full gap-6 py-6">
       <h1>Coroane</h1>
       <p>Coroane și aranjamente funerare.</p>
+      <p className="max-w-prose">
+        <ClientText content={wreathsIntro} />
+      </p>
       {products.length > 0 ? (
         <ProductGrid products={products} />
       ) : (

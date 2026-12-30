@@ -1,6 +1,6 @@
-import type { BouquetItem, Wrap } from "@/lib/types/bouquet";
-import { isValidStock } from "@/lib/stock/rules";
-import { isDemoState, type DemoState } from "./demo-state";
+import { isValidStock } from "../stock/rules.ts";
+import type { BouquetItem, Wrap } from "../types/bouquet.ts";
+import { EMPTY_STATE, readDemoState, type DemoState, type StockChange } from "./demo-state.ts";
 
 /*
  * DEMO. Singurul loc care atinge localStorage. Ține doar diferențele față de datele de
@@ -11,10 +11,6 @@ import { isDemoState, type DemoState } from "./demo-state";
  */
 const STORAGE_KEY = "bliss-demo-catalog";
 const isDemo = process.env.NODE_ENV === "development";
-
-type Change = DemoState["changes"][string];
-
-export const EMPTY_STATE: DemoState = { changes: {}, added: [] };
 
 // React cere același obiect cât timp datele nu s-au schimbat, deci ținem minte ultima citire.
 let lastRaw: string | null = null;
@@ -66,7 +62,7 @@ export function applyState(items: BouquetItem[], wraps: Wrap[], { changes, added
   return { items: [...items, ...added].map(update), wraps: wraps.map(update) };
 }
 
-function change(id: string, next: Change): void {
+function change(id: string, next: StockChange): void {
   const state = readState();
   write({ ...state, changes: { ...state.changes, [id]: { ...state.changes[id], ...next } } });
 }
@@ -85,12 +81,11 @@ function readRaw(): string | null {
   }
 }
 
-/** Date stricate sau dintr-o versiune veche: pornim de la datele de exemplu. */
+/** Text care nu este JSON: pornim de la datele de exemplu. */
 function parse(raw: string | null): DemoState {
   if (raw === null) return EMPTY_STATE;
   try {
-    const value: unknown = JSON.parse(raw);
-    return isDemoState(value) ? value : EMPTY_STATE;
+    return readDemoState(JSON.parse(raw));
   } catch {
     return EMPTY_STATE;
   }

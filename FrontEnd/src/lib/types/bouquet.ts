@@ -1,6 +1,19 @@
 export type StemKind = "floare" | "verdeata";
 export type StemSize = "mic" | "mediu" | "mare";
 
+/** Cum se desenează un fir în vază. Ce lipsește se alege după `size`. */
+export interface VaseImage {
+  src: string;
+  /** Latura cea mai mare a pozei; vaza întreagă are 900 × 1200. */
+  maxSide?: number;
+  /**
+   * keep: cât din înălțimea pozei se folosește, de sus în jos (0,63 = primele 63%).
+   * stemOffset: unde este tulpina față de mijlocul pozei, ca parte din lățimea ei.
+   */
+  cut?: [keep: number, stemOffset: number];
+  stemWidth?: number;
+}
+
 /** Un fir care se poate pune în buchet: o floare sau o ramură de verdeață. */
 export interface BouquetItem {
   id: string;
@@ -9,6 +22,8 @@ export interface BouquetItem {
   kind: StemKind;
   /** Una sau mai multe poze ale aceluiași fir. Se folosesc pe rând, ca florile să nu fie identice. */
   images: [string, ...string[]];
+  /** Pozele din vază, dacă diferă de `images` sau au nevoie de valori proprii. */
+  vaseImages?: [VaseImage, ...VaseImage[]];
   /** Prețul unui fir, în bani. */
   priceInBani: number;
   /** Câte fire sunt în florărie. 0 = se vede, dar nu se poate alege. */

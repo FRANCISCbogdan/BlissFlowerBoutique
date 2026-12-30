@@ -36,8 +36,14 @@ export function WrapPicker({ wraps, selectedId, onChoose }: WrapPickerProps) {
             <span
               className={`bg-photo relative size-20 overflow-hidden rounded-full lg:size-28 ${wrap.stock <= 0 ? "opacity-50" : ""}`}
             >
-              <Image src={wrap.backImage} alt="" fill className="p-2" />
-              <Image src={wrap.frontImage} alt="" fill className="p-2" />
+              <Image src={wrap.backImage} alt="" fill sizes="7rem" className="object-contain p-2" />
+              <Image
+                src={wrap.frontImage}
+                alt=""
+                fill
+                sizes="7rem"
+                className="object-contain p-2"
+              />
             </span>
             <span className="mt-1 font-semibold">{wrap.name}</span>
             <span>{formatPrice(wrap.priceInBani)}</span>

@@ -4,7 +4,6 @@
  */
 export const themeColors = {
   hero: "#6b3a96", // mov, fundalul din hero
-  bouquetHero: "#cdbfe3", // liliac, fundalul din varianta B, doar în development
-  page: "#ffffff", // alb, --color-page
+  page: "#fbf9f6", // alb cald, --color-page
   pageSober: "#24102f", // ink, --color-page la coroane
 };

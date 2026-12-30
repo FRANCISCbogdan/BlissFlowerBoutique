@@ -4,7 +4,8 @@ import type { BouquetItem, Wrap } from "@/lib/types/bouquet";
  * DATE DE EXEMPLU. Prețurile sunt intenționat identice, iar stocurile sunt alese ca să se
  * vadă fiecare stare: mult, exact 5, sub 5 și 0. Nu vin de la florărie.
  *
- * O floare nouă: o poză decupată în public/img/flori și o intrare aici. Atât.
+ * O floare nouă: o poză decupată în public/img/flori și o intrare aici. Atât. Dacă în vază pare
+ * prea mare sau prea mică, primește vaseImages; altfel mărimea vine din `size`.
  */
 const FLOWER_PRICE = 1000;
 const LEAF_PRICE = 500;
@@ -17,6 +18,10 @@ export const sampleBouquetItems: BouquetItem[] = [
     name: "Trandafir corai",
     kind: "floare",
     images: ["/img/flori/trandafir-corai.webp", "/img/flori/trandafir-corai-2.webp"],
+    vaseImages: [
+      { src: "/img/flori/trandafir-corai.webp", maxSide: 180 },
+      { src: "/img/flori/trandafir-corai-2.webp", maxSide: 180 },
+    ],
     priceInBani: FLOWER_PRICE,
     stock: 30,
     isActive: true,
@@ -29,6 +34,7 @@ export const sampleBouquetItems: BouquetItem[] = [
     name: "Trandafir roz pal",
     kind: "floare",
     images: ["/img/flori/trandafir-roz-pal.webp"],
+    vaseImages: [{ src: "/img/flori/trandafir-roz-pal.webp", maxSide: 192 }],
     priceInBani: FLOWER_PRICE,
     stock: 20,
     isActive: true,
@@ -53,6 +59,10 @@ export const sampleBouquetItems: BouquetItem[] = [
     name: "Crizantemă albă",
     kind: "floare",
     images: ["/img/flori/crizantema-alba.webp", "/img/flori/crizantema-alba-2.webp"],
+    vaseImages: [
+      { src: "/img/flori/crizantema-alba.webp", maxSide: 200 },
+      { src: "/img/flori/crizantema-alba-2.webp", maxSide: 198 },
+    ],
     priceInBani: FLOWER_PRICE,
     stock: 20,
     isActive: true,
@@ -65,6 +75,7 @@ export const sampleBouquetItems: BouquetItem[] = [
     name: "Crizantemă vișinie",
     kind: "floare",
     images: ["/img/flori/crizantema-visinie.webp"],
+    vaseImages: [{ src: "/img/flori/crizantema-visinie.webp", maxSide: 196 }],
     priceInBani: FLOWER_PRICE,
     stock: 3,
     isActive: true,
@@ -89,19 +100,40 @@ export const sampleBouquetItems: BouquetItem[] = [
     name: "Trandafir alb",
     kind: "floare",
     images: ["/img/flori/trandafir-alb.webp"],
+    vaseImages: [{ src: "/img/flori/trandafir-alb.webp", maxSide: 198 }],
     priceInBani: FLOWER_PRICE,
     stock: 0,
     isActive: true,
     size: "mediu",
     isSample: true,
   },
-  // Verdeața nu are încă poze: sunt desene provizorii.
+  {
+    id: "f8",
+    slug: "cala-alba",
+    name: "Cală albă",
+    kind: "floare",
+    images: ["/img/flori/cala-alba.webp"],
+    // Doar capul florii; tulpina o desenează vaza.
+    vaseImages: [
+      { src: "/img/flori/cala-alba.webp", maxSide: 300, cut: [218 / 300, 0], stemWidth: 14 },
+    ],
+    priceInBani: FLOWER_PRICE,
+    stock: 20,
+    isActive: true,
+    size: "mare",
+    isSample: true,
+  },
+  // Pe card apare vârful ramurii (-mic); în vază, ramura întreagă.
   {
     id: "v1",
     slug: "eucalipt",
     name: "Eucalipt",
     kind: "verdeata",
-    images: ["/img/verdeata/eucalipt.svg"],
+    images: ["/img/verdeata/eucalipt-mic.webp"],
+    vaseImages: [
+      { src: "/img/verdeata/eucalipt.webp", cut: [0.625, -0.0932] },
+      { src: "/img/verdeata/eucalipt-2.webp", cut: [0.6277, 0.0261] },
+    ],
     priceInBani: LEAF_PRICE,
     stock: 20,
     isActive: true,
@@ -113,7 +145,8 @@ export const sampleBouquetItems: BouquetItem[] = [
     slug: "ruscus",
     name: "Ruscus",
     kind: "verdeata",
-    images: ["/img/verdeata/ruscus.svg"],
+    images: ["/img/verdeata/ruscus-mic.webp"],
+    vaseImages: [{ src: "/img/verdeata/ruscus.webp", cut: [0.625, 0.1114] }],
     priceInBani: LEAF_PRICE,
     stock: 20,
     isActive: true,
@@ -125,7 +158,8 @@ export const sampleBouquetItems: BouquetItem[] = [
     slug: "feriga",
     name: "Ferigă",
     kind: "verdeata",
-    images: ["/img/verdeata/feriga.svg"],
+    images: ["/img/verdeata/feriga-mic.webp"],
+    vaseImages: [{ src: "/img/verdeata/feriga.webp", cut: [0.6312, 0.075] }],
     priceInBani: LEAF_PRICE,
     stock: 4,
     isActive: true,
@@ -138,7 +172,8 @@ export const sampleBouquetItems: BouquetItem[] = [
     slug: "fistic",
     name: "Fistic",
     kind: "verdeata",
-    images: ["/img/verdeata/fistic.svg"],
+    images: ["/img/verdeata/fistic-mic.webp"],
+    vaseImages: [{ src: "/img/verdeata/fistic.webp", cut: [0.6438, 0.0727] }],
     priceInBani: LEAF_PRICE,
     stock: 10,
     isActive: false,
@@ -151,8 +186,8 @@ export const sampleWraps: Wrap[] = [
   {
     id: "mov",
     name: "Hârtie mov",
-    backImage: "/img/ambalaje/mov-spate.svg",
-    frontImage: "/img/ambalaje/mov-fata.svg",
+    backImage: "/img/ambalaje/mov-spate.webp",
+    frontImage: "/img/ambalaje/mov-fata.webp",
     priceInBani: WRAP_PRICE,
     stock: 20,
     isActive: true,
@@ -161,8 +196,8 @@ export const sampleWraps: Wrap[] = [
   {
     id: "kraft",
     name: "Hârtie kraft",
-    backImage: "/img/ambalaje/kraft-spate.svg",
-    frontImage: "/img/ambalaje/kraft-fata.svg",
+    backImage: "/img/ambalaje/kraft-spate.webp",
+    frontImage: "/img/ambalaje/kraft-fata.webp",
     priceInBani: WRAP_PRICE,
     stock: 20,
     isActive: true,
@@ -171,8 +206,8 @@ export const sampleWraps: Wrap[] = [
   {
     id: "alb",
     name: "Hârtie albă",
-    backImage: "/img/ambalaje/alb-spate.svg",
-    frontImage: "/img/ambalaje/alb-fata.svg",
+    backImage: "/img/ambalaje/alb-spate.webp",
+    frontImage: "/img/ambalaje/alb-fata.webp",
     priceInBani: WRAP_PRICE,
     stock: 4,
     isActive: true,
